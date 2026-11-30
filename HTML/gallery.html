@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+<body data-page="gallery">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html" class="active"
+               aria-current="page">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Gallery Introduction -->
+
+        <section class="photo-intro">
+
+            <span class="photo-intro-icon">✧</span>
+
+            <small>THE PAW COLLECTION</small>
+
+            <h1>
+                Little Moments,
+                <br>
+                <em>Beautiful Memories.</em>
+            </h1>
+
+            <p>
+                A little happiness in every frame.
+            </p>
+
+            <a href="#photo-album" class="photo-explore">
+                Explore the collection ↓
+            </a>
+
+        </section>
+
+
+        <!-- Gallery Album -->
+
+        <section class="photo-section" id="photo-album">
+
+            <div class="photo-heading">
+
+                <div>
+
+                    <small>CAPTURED WITH LOVE</small>
+
+                    <h2>Through Our Lens</h2>
+
+                </div>
+
+                <p>
+                    A collection of our favorite little faces.
+                </p>
+
+            </div>
+
+
+            <!-- Search -->
+
+            <div class="photo-toolbar">
+
+                <div class="photo-search">
+
+                    <span>⌕</span>
+
+                    <input type="search"
+                           id="gallery-search"
+                           placeholder="Search photos..."
+                           aria-label="Search gallery photos"
+                           autocomplete="off">
+
+                </div>
+
+                <span id="photo-count" aria-live="polite">
+                    20 Photos
+                </span>
+
+            </div>
+
+
+            <!-- Category Filters -->
+
+            <div class="photo-filters">
+
+                <button type="button"
+                        class="photo-filter active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All Photos
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="cats"
+                        aria-pressed="false">
+                    Cats
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="dogs"
+                        aria-pressed="false">
+                    Dogs
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="birds"
+                        aria-pressed="false">
+                    Birds
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="rabbits"
+                        aria-pressed="false">
+                    Rabbits
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="hamsters"
+                        aria-pressed="false">
+                    Hamsters
+                </button>
+
+                <button type="button"
+                        class="photo-filter"
+                        data-filter="fish"
+                        aria-pressed="false">
+                    Fish
+                </button>
+
+            </div>
+
+
+            <!-- Photo Gallery -->
+
+            <div class="photo-grid" id="gallerygrid">
+
+
+                <!-- Photo 01 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="cats"
+                        data-title="Soft Little Paws">
+
+                    <img src="../Images/cats/cat1.jpg"
+                         alt="Adorable cat"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>CATS</small>
+
+                        <strong>Soft Little Paws</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 02 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="dogs"
+                        data-title="A Happy Little Soul">
+
+                    <img src="../Images/dogs/dog1.jpg"
+                         alt="Adorable dog"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>DOGS</small>
+
+                        <strong>A Happy Little Soul</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 03 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="birds"
+                        data-title="Feathered Beauty">
+
+                    <img src="../Images/birds/cockatiel.jpg"
+                         alt="Cockatiel bird"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>BIRDS</small>
+
+                        <strong>Feathered Beauty</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 04 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="rabbits"
+                        data-title="Little Bunny Love">
+
+                    <img src="../Images/rabbits/rabbit1.jpg"
+                         alt="Cute rabbit"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>RABBITS</small>
+
+                        <strong>Little Bunny Love</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 05 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="hamsters"
+                        data-title="Tiny Explorer">
+
+                    <img src="../Images/hamsters/hamster1.jpg"
+                         alt="Little hamster"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>HAMSTERS</small>
+
+                        <strong>Tiny Explorer</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 06 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="fish"
+                        data-title="Golden Dreams">
+
+                    <img src="../Images/fish/goldfish.jpg"
+                         alt="Goldfish"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>FISH</small>
+
+                        <strong>Golden Dreams</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 07 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="cats"
+                        data-title="Sweet Whiskers">
+
+                    <img src="../Images/cats/cat2.jpg"
+                         alt="Beautiful cat"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>CATS</small>
+
+                        <strong>Sweet Whiskers</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 08 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="dogs"
+                        data-title="Forever Loyal">
+
+                    <img src="../Images/dogs/dog2.jpg"
+                         alt="Lovely dog"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>DOGS</small>
+
+                        <strong>Forever Loyal</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 09 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="birds"
+                        data-title="Colorful Little Wings">
+
+                    <img src="../Images/birds/budgie.jpg"
+                         alt="Budgie bird"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>BIRDS</small>
+
+                        <strong>Colorful Little Wings</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 10 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="cats"
+                        data-title="A Moment of Peace">
+
+                    <img src="../Images/cats/cat3.jpg"
+                         alt="Lovely cat"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>CATS</small>
+
+                        <strong>A Moment of Peace</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 11 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="rabbits"
+                        data-title="Fluffy Happiness">
+
+                    <img src="../Images/rabbits/rabbit2.jpg"
+                         alt="Fluffy rabbit"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>RABBITS</small>
+
+                        <strong>Fluffy Happiness</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 12 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="hamsters"
+                        data-title="Small But Special">
+
+                    <img src="../Images/hamsters/hamster2.jpg"
+                         alt="Cute hamster"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>HAMSTERS</small>
+
+                        <strong>Small But Special</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 13 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="fish"
+                        data-title="Underwater Elegance">
+
+                    <img src="../Images/fish/betta.jpg"
+                         alt="Betta fish"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>FISH</small>
+
+                        <strong>Underwater Elegance</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 14 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="dogs"
+                        data-title="Little Adventures">
+
+                    <img src="../Images/dogs/dog3.jpg"
+                         alt="Playful dog"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>DOGS</small>
+
+                        <strong>Little Adventures</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 15 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="birds"
+                        data-title="Love Has Wings">
+
+                    <img src="../Images/birds/lovebird.jpg"
+                         alt="Lovebird"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>BIRDS</small>
+
+                        <strong>Love Has Wings</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 16 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="cats"
+                        data-title="Little Dreamer">
+
+                    <img src="../Images/cats/cat4.jpg"
+                         alt="Sweet cat"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>CATS</small>
+
+                        <strong>Little Dreamer</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 17 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="dogs"
+                        data-title="A Friend for Life">
+
+                    <img src="../Images/dogs/dog4.jpg"
+                         alt="Friendly dog"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>DOGS</small>
+
+                        <strong>A Friend for Life</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 18 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="rabbits"
+                        data-title="Gentle Little Friend">
+
+                    <img src="../Images/rabbits/rabbit3.jpg"
+                         alt="Adorable rabbit"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>RABBITS</small>
+
+                        <strong>Gentle Little Friend</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 19 -->
+
+                <button type="button"
+                        class="photo-card"
+                        data-category="hamsters"
+                        data-title="Pocket Sized Love">
+
+                    <img src="../Images/hamsters/hamster3.jpg"
+                         alt="Tiny hamster"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>HAMSTERS</small>
+
+                        <strong>Pocket Sized Love</strong>
+
+                    </span>
+
+                </button>
+
+
+                <!-- Photo 20 -->
+
+                <button type="button"
+                        class="photo-card photo-tall"
+                        data-category="fish"
+                        data-title="Ocean Colors">
+
+                    <img src="../Images/fish/clownfish.jpg"
+                         alt="Clownfish"
+                         loading="lazy">
+
+                    <span class="photo-expand">↗</span>
+
+                    <span class="photo-caption">
+
+                        <small>FISH</small>
+
+                        <strong>Ocean Colors</strong>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- No Search Results -->
+
+            <div id="photo-empty" class="photo-empty" hidden>
+
+                <span>⌕</span>
+
+                <h3>No Photos Found</h3>
+
+                <p>
+                    Try another search or choose a different category.
+                </p>
+
+                <button type="button"
+                        id="photo-reset"
+                        class="btn">
+                    View All Photos
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Gallery Ending -->
+
+        <section class="photo-ending">
+
+            <span>♡</span>
+
+            <small>MORE THAN JUST PICTURES</small>
+
+            <h2>Happiness Has Little Paws.</h2>
+
+            <p>
+                Behind every little face is a beautiful story.
+            </p>
+
+            <div class="photo-ending-buttons">
+
+                <a href="pets.html" class="btn">
+                    Meet Our Pets
+                </a>
+
+                <a href="adoption.html" class="photo-link">
+                    Find a Forever Friend ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Gallery Lightbox -->
+
+    <dialog id="photo-lightbox"
+            class="photo-lightbox"
+            aria-labelledby="lightbox-title">
+
+        <button type="button"
+                id="lightbox-close"
+                aria-label="Close photograph">
+            ×
+        </button>
+
+        <div class="lightbox-content">
+
+            <button type="button"
+                    id="lightbox-prev"
+                    class="lightbox-arrow"
+                    aria-label="Previous photograph">
+                ❮
+            </button>
+
+            <figure class="lightbox-figure">
+
+                <img id="lightbox-image"
+                     alt="Selected photograph">
+
+                <figcaption>
+
+                    <small id="lightbox-category"></small>
+
+                    <h3 id="lightbox-title"></h3>
+
+                    <p id="lightbox-count"></p>
+
+                </figcaption>
+
+            </figure>
+
+            <button type="button"
+                    id="lightbox-next"
+                    class="lightbox-arrow"
+                    aria-label="Next photograph">
+                ❯
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>
+                    A cozy little world for animal lovers
+                    and their beautiful companions.
+                </p>
+
+                <span class="footer-love">
+                    Little paws. Big love.
+                </span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="adoption.html">Adoption</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed With Love</h3>
+
+                <p>Shaimaa Ghanim</p>
+
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project · 2026</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise.
+                All rights reserved.
+            </p>
+
+            <a href="#" class="footer-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top -->
+
+    <button id="top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- General Popup -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- Notifications -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

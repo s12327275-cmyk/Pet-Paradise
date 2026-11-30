@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Adoption | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body data-page="adoption">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html" class="active"
+               aria-current="page">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Adoption Hero -->
+
+        <section class="adopt-hero">
+
+            <img src="../Images\home\shop_interior.jpg"
+                 alt="Animals waiting for a loving home"
+                 class="adopt-hero-image">
+
+            <div class="adopt-hero-overlay"></div>
+
+            <div class="adopt-hero-content">
+
+                <small>A BEAUTIFUL NEW BEGINNING</small>
+
+                <h1>
+                    Their forever
+                    <br>
+                    <em>starts with you.</em>
+                </h1>
+
+                <p>
+                    Give a little friend a place to call home.
+                </p>
+
+                <a href="#available-pets" class="btn">
+                    Meet Your New Friend ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Adoption Introduction -->
+
+        <section class="section adopt-introduction">
+
+            <span class="adopt-heart">♡</span>
+
+            <small>LOVE WITHOUT CONDITIONS</small>
+
+            <h2>More Than a Pet. A Family.</h2>
+
+            <p>
+                Every little companion deserves kindness,
+                happiness and a safe place to call home.
+                Adoption is the beginning of a beautiful friendship.
+            </p>
+
+        </section>
+
+
+        <!-- Available Animals -->
+
+        <section class="section" id="available-pets">
+
+            <div class="section-heading">
+
+                <small>LOOKING FOR A FOREVER HOME</small>
+
+                <h2>Waiting for a Little Love</h2>
+
+                <p>
+                    Your next best friend might be right here.
+                </p>
+
+            </div>
+
+
+            <!-- Adoption Filters -->
+
+            <div class="adopt-filters">
+
+                <button type="button"
+                        class="adopt-filter active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All Animals
+                </button>
+
+                <button type="button"
+                        class="adopt-filter"
+                        data-filter="cats"
+                        aria-pressed="false">
+                    Cats
+                </button>
+
+                <button type="button"
+                        class="adopt-filter"
+                        data-filter="dogs"
+                        aria-pressed="false">
+                    Dogs
+                </button>
+
+                <button type="button"
+                        class="adopt-filter"
+                        data-filter="rabbits"
+                        aria-pressed="false">
+                    Rabbits
+                </button>
+
+                <button type="button"
+                        class="adopt-filter"
+                        data-filter="birds"
+                        aria-pressed="false">
+                    Birds
+                </button>
+
+                <button type="button"
+                        class="adopt-filter"
+                        data-filter="hamsters"
+                        aria-pressed="false">
+                    Hamsters
+                </button>
+
+            </div>
+
+
+            <!-- Animal Cards -->
+
+            <div class="adopt-grid">
+
+                <!-- Luna -->
+
+                <article class="adopt-pet-card"
+                         data-category="cats">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/cats/cat1.jpg"
+                             alt="Luna the cat"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>CAT</small>
+
+                        <h3>Luna</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>1 Year</span>
+                            <span>Female</span>
+
+                        </div>
+
+                        <p>
+                            A gentle little soul who loves
+                            peaceful naps and warm cuddles.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Luna">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Teddy -->
+
+                <article class="adopt-pet-card"
+                         data-category="dogs">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/dogs/dog1.jpg"
+                             alt="Teddy the dog"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>DOG</small>
+
+                        <h3>Teddy</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>8 Months</span>
+                            <span>Male</span>
+
+                        </div>
+
+                        <p>
+                            A playful companion with a happy
+                            tail and a heart full of love.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Teddy">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Coco -->
+
+                <article class="adopt-pet-card"
+                         data-category="rabbits">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/rabbits/rabbit1.jpg"
+                             alt="Coco the rabbit"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>RABBIT</small>
+
+                        <h3>Coco</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>6 Months</span>
+                            <span>Female</span>
+
+                        </div>
+
+                        <p>
+                            A curious little bunny who enjoys
+                            exploring and quiet moments.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Coco">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Sunny -->
+
+                <article class="adopt-pet-card"
+                         data-category="birds">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/birds/budgie.jpg"
+                             alt="Sunny the bird"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>BIRD</small>
+
+                        <h3>Sunny</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>1 Year</span>
+                            <span>Male</span>
+
+                        </div>
+
+                        <p>
+                            A cheerful little friend who brings
+                            beautiful sounds to every morning.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Sunny">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Peanut -->
+
+                <article class="adopt-pet-card"
+                         data-category="hamsters">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/hamsters/hamster1.jpg"
+                             alt="Peanut the hamster"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>HAMSTER</small>
+
+                        <h3>Peanut</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>4 Months</span>
+                            <span>Male</span>
+
+                        </div>
+
+                        <p>
+                            A tiny adventurer who loves
+                            discovering new hiding places.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Peanut">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Bella -->
+
+                <article class="adopt-pet-card"
+                         data-category="cats">
+
+                    <div class="adopt-pet-image">
+
+                        <img src="../Images/cats/cat2.jpg"
+                             alt="Bella the cat"
+                             loading="lazy">
+
+                        <span class="adopt-status">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="adopt-pet-info">
+
+                        <small>CAT</small>
+
+                        <h3>Bella</h3>
+
+                        <div class="adopt-pet-details">
+
+                            <span>2 Years</span>
+                            <span>Female</span>
+
+                        </div>
+
+                        <p>
+                            A sweet and affectionate cat
+                            looking for a peaceful forever home.
+                        </p>
+
+                        <button type="button"
+                                class="btn adopt-select"
+                                data-pet="Bella">
+                            Adopt Me ♡
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="adopt-note">
+                Animal profiles are for educational
+                demonstration purposes only.
+            </p>
+
+        </section>
+
+
+        <!-- Adoption Process -->
+
+        <section class="adopt-process-section">
+
+            <div class="section">
+
+                <div class="section-heading">
+
+                    <small>YOUR JOURNEY TOGETHER</small>
+
+                    <h2>Four Steps to Forever</h2>
+
+                    <p>
+                        A beautiful friendship begins here.
+                    </p>
+
+                </div>
+
+                <div class="adopt-steps">
+
+                    <article class="adopt-step">
+
+                        <span class="adopt-step-number">01</span>
+
+                        <div class="adopt-step-icon">🐾</div>
+
+                        <h3>Find Your Friend</h3>
+
+                        <p>
+                            Choose a companion that suits
+                            your home and lifestyle.
+                        </p>
+
+                    </article>
+
+
+                    <article class="adopt-step">
+
+                        <span class="adopt-step-number">02</span>
+
+                        <div class="adopt-step-icon">📝</div>
+
+                        <h3>Apply</h3>
+
+                        <p>
+                            Complete the adoption application
+                            and tell us about yourself.
+                        </p>
+
+                    </article>
+
+
+                    <article class="adopt-step">
+
+                        <span class="adopt-step-number">03</span>
+
+                        <div class="adopt-step-icon">💬</div>
+
+                        <h3>Get to Know Each Other</h3>
+
+                        <p>
+                            A real adoption process includes
+                            reviewing your application.
+                        </p>
+
+                    </article>
+
+
+                    <article class="adopt-step">
+
+                        <span class="adopt-step-number">04</span>
+
+                        <div class="adopt-step-icon">🏡</div>
+
+                        <h3>Welcome Home</h3>
+
+                        <p>
+                            Prepare a safe and loving home
+                            for your new companion.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Adoption Requirements -->
+
+        <section class="section">
+
+            <div class="adopt-ready">
+
+                <div class="adopt-ready-image">
+
+                    <img src="../Images/home/home_pet.jpg"
+                         alt="Pets resting in a comfortable home"
+                         loading="lazy">
+
+                </div>
+
+                <div class="adopt-ready-content">
+
+                    <small>BEFORE YOU SAY YES</small>
+
+                    <h2>Ready for a Little Responsibility?</h2>
+
+                    <p>
+                        A forever friend deserves a forever commitment.
+                    </p>
+
+                    <ul class="adopt-checklist">
+
+                        <li>A safe and comfortable home.</li>
+
+                        <li>Healthy food and fresh water.</li>
+
+                        <li>Daily attention and suitable exercise.</li>
+
+                        <li>Regular veterinary care.</li>
+
+                        <li>Financial preparation for pet expenses.</li>
+
+                        <li>A lifelong commitment.</li>
+
+                    </ul>
+
+                    <a href="care.html" class="btn">
+                        Explore Pet Care
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Adoption Application -->
+
+        <section class="section" id="adoption-form">
+
+            <div class="adopt-form-layout">
+
+                <!-- Form Introduction -->
+
+                <div class="adopt-form-intro">
+
+                    <span class="adopt-form-heart">♡</span>
+
+                    <small>YOUR NEW CHAPTER</small>
+
+                    <h2>
+                        Let's Find
+                        <br>
+                        Your Forever Friend.
+                    </h2>
+
+                    <p>
+                        Tell us a little about yourself
+                        and the companion you would love
+                        to welcome into your home.
+                    </p>
+
+                    <div class="adopt-form-message">
+
+                        <h3>Little paws. Big promises.</h3>
+
+                        <p>
+                            Adoption means choosing love,
+                            patience and responsibility
+                            every single day.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Application Form -->
+
+                <form id="adoption-application"
+                      class="adopt-form"
+                      method="post">
+
+                    <h2>Adoption Application</h2>
+
+                    <p class="adopt-form-description">
+                        Fields marked with * are required.
+                    </p>
+
+
+                    <div class="adopt-form-grid">
+
+                        <!-- Full Name -->
+
+                        <div class="adopt-field">
+
+                            <label for="adopter-name">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                   id="adopter-name"
+                                   name="name"
+                                   placeholder="Your full name"
+                                   autocomplete="name"
+                                   minlength="3"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="adopt-field">
+
+                            <label for="adopter-email">
+                                Email Address *
+                            </label>
+
+                            <input type="email"
+                                   id="adopter-email"
+                                   name="email"
+                                   placeholder="Your email address"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Phone -->
+
+                        <div class="adopt-field">
+
+                            <label for="adopter-phone">
+                                Phone Number *
+                            </label>
+
+                            <input type="tel"
+                                   id="adopter-phone"
+                                   name="phone"
+                                   placeholder="Your phone number"
+                                   autocomplete="tel"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Selected Animal -->
+
+                        <div class="adopt-field">
+
+                            <label for="animal-name">
+                                Choose Your Pet *
+                            </label>
+
+                            <select id="animal-name"
+                                    name="animal"
+                                    required>
+
+                                <option value="">
+                                    Select an animal
+                                </option>
+
+                                <option value="Luna">
+                                    Luna - Cat
+                                </option>
+
+                                <option value="Teddy">
+                                    Teddy - Dog
+                                </option>
+
+                                <option value="Coco">
+                                    Coco - Rabbit
+                                </option>
+
+                                <option value="Sunny">
+                                    Sunny - Bird
+                                </option>
+
+                                <option value="Peanut">
+                                    Peanut - Hamster
+                                </option>
+
+                                <option value="Bella">
+                                    Bella - Cat
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Home Type -->
+
+                        <div class="adopt-field">
+
+                            <label for="home-type">
+                                Home Type *
+                            </label>
+
+                            <select id="home-type"
+                                    name="home"
+                                    required>
+
+                                <option value="">
+                                    Select home type
+                                </option>
+
+                                <option value="house">House</option>
+
+                                <option value="apartment">
+                                    Apartment
+                                </option>
+
+                                <option value="farm">Farm</option>
+
+                                <option value="other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Experience -->
+
+                        <div class="adopt-field">
+
+                            <label for="experience">
+                                Previous Pet Experience *
+                            </label>
+
+                            <select id="experience"
+                                    name="experience"
+                                    required>
+
+                                <option value="">
+                                    Select an answer
+                                </option>
+
+                                <option value="yes">Yes</option>
+
+                                <option value="no">No</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Other Pets -->
+
+                        <div class="adopt-field adopt-full">
+
+                            <label for="other-pets">
+                                Do you currently have other pets? *
+                            </label>
+
+                            <select id="other-pets"
+                                    name="otherPets"
+                                    required>
+
+                                <option value="">
+                                    Select an answer
+                                </option>
+
+                                <option value="yes">Yes</option>
+
+                                <option value="no">No</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Message -->
+
+                        <div class="adopt-field adopt-full">
+
+                            <label for="adoption-message">
+                                Tell Us About Yourself *
+                            </label>
+
+                            <textarea id="adoption-message"
+                                      name="message"
+                                      rows="5"
+                                      minlength="20"
+                                      placeholder="Tell us about your lifestyle, home and why you would like to adopt..."
+                                      required></textarea>
+
+                        </div>
+
+
+                        <!-- Agreement -->
+
+                        <label class="adopt-agreement adopt-full">
+
+                            <input type="checkbox"
+                                   name="agreement"
+                                   required>
+
+                            <span>
+                                I understand that adopting an animal
+                                is a lifelong responsibility.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Demo Notice -->
+
+                    <p class="adopt-form-note">
+                        Educational demonstration only.
+                        No real application will be sent.
+                    </p>
+
+
+                    <!-- Submit -->
+
+                    <button type="submit"
+                            class="btn adopt-submit">
+
+                        Submit Application ♡
+
+                    </button>
+
+
+                    <!-- Result -->
+
+                    <div id="adopt-result"
+                         class="adopt-result"
+                         role="status"
+                         hidden>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>
+                    A cozy little world for animal lovers
+                    and their beautiful companions.
+                </p>
+
+                <span class="footer-love">
+                    Little paws. Big love.
+                </span>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="adoption.html">Adoption</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed With Love</h3>
+
+                <p>Shaimaa Ghanim</p>
+
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project · 2026</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise.
+                All rights reserved.
+            </p>
+
+            <a href="#" class="footer-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top -->
+
+    <button id="top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- Popup -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- Notifications -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

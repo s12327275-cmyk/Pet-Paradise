@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Pet Paradise - A little paradise for every paw.">
+
+    <title>Pet Paradise | Home</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+<body data-page="index">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav>
+
+            <a href="index.html"
+               class="active"
+               aria-current="page">Home</a>
+
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             FULL SCREEN HERO
+        ========================== -->
+
+        <section class="hero">
+
+            <img class="hero-image"
+                 src="../Images/home/hero.jpg"
+                 alt="Welcome to Pet Paradise">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-copy">
+
+                <small>WELCOME TO PET PARADISE</small>
+
+                <h1>
+                    Life is better
+                    <br>
+                    with <em>little paws.</em>
+                </h1>
+
+                <p>
+                    Find your little piece of happiness.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="pets.html" class="btn">
+                        Explore Pets
+                    </a>
+
+                    <a href="shop.html" class="btn secondary">
+                        Shop Now
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#animals"
+               class="scroll-down"
+               aria-label="Scroll down">
+                ↓
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             ANIMAL CATEGORIES
+        ========================== -->
+
+        <section class="section" id="animals">
+
+            <div class="section-heading">
+
+                <small>MEET OUR LITTLE FRIENDS</small>
+
+                <h2>Find Your Perfect Companion</h2>
+
+                <p>A little love for every kind of paw.</p>
+
+            </div>
+
+            <div class="categories">
+
+                <!-- Cats -->
+
+                <a href="pets.html?category=cats">
+
+                    <img src="../Images/cats/cat1.jpg"
+                         alt="Cats"
+                         loading="lazy">
+
+                    <h3>Cats</h3>
+
+                </a>
+
+
+                <!-- Dogs -->
+
+                <a href="pets.html?category=dogs">
+
+                    <img src="../Images/dogs/dog1.jpg"
+                         alt="Dogs"
+                         loading="lazy">
+
+                    <h3>Dogs</h3>
+
+                </a>
+
+
+                <!-- Birds -->
+
+                <a href="pets.html?category=birds">
+
+                    <img src="../Images/birds/budgie.jpg"
+                         alt="Birds"
+                         loading="lazy">
+
+                    <h3>Birds</h3>
+
+                </a>
+
+
+                <!-- Rabbits -->
+
+                <a href="pets.html?category=rabbits">
+
+                    <img src="../Images/rabbits/rabbit1.jpg"
+                         alt="Rabbits"
+                         loading="lazy">
+
+                    <h3>Rabbits</h3>
+
+                </a>
+
+
+                <!-- Hamsters -->
+
+                <a href="pets.html?category=hamsters">
+
+                    <img src="../Images/hamsters/hamster1.jpg"
+                         alt="Hamsters"
+                         loading="lazy">
+
+                    <h3>Hamsters</h3>
+
+                </a>
+
+
+                <!-- Fish -->
+
+                <a href="pets.html?category=fish">
+
+                    <img src="../Images/fish/goldfish.jpg"
+                         alt="Fish"
+                         loading="lazy">
+
+                    <h3>Fish</h3>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             LITTLE DECORATIVE DIVIDER
+        ========================== -->
+
+        <div class="home-paw-divider" aria-hidden="true">
+
+            <span></span>
+
+            <div>🐾</div>
+
+            <span></span>
+
+        </div>
+
+
+        <!-- =========================
+             EXPLORE OUR LITTLE WORLD
+        ========================== -->
+
+        <section class="section home-discover">
+
+            <div class="section-heading">
+
+                <small>EXPLORE OUR LITTLE WORLD</small>
+
+                <h2>
+                    A Little Something
+                    <em>for Every Paw.</em>
+                </h2>
+
+                <p>
+                    All the little things that make life beautiful.
+                </p>
+
+            </div>
+
+
+            <div class="home-discover-grid">
+
+
+                <!-- Shop -->
+
+                <a href="shop.html"
+                   class="home-discover-card">
+
+                    <img src="../Images/products/accessory.jpg"
+                         alt="Pet accessories and essentials"
+                         loading="lazy">
+
+                    <div class="home-discover-overlay"></div>
+
+                    <span class="home-discover-number">
+                        01
+                    </span>
+
+                    <div class="home-discover-content">
+
+                        <small>THE LITTLE ESSENTIALS</small>
+
+                        <h3>Shop With Love</h3>
+
+                        <span class="home-discover-link">
+                            Explore Shop →
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Pet Care -->
+
+                <a href="care.html"
+                   class="home-discover-card">
+
+                    <img src="../Images/home/home_pet.jpg"
+                         alt="Happy and loved pets"
+                         loading="lazy">
+
+                    <div class="home-discover-overlay"></div>
+
+                    <span class="home-discover-number">
+                        02
+                    </span>
+
+                    <div class="home-discover-content">
+
+                        <small>HAPPY &amp; HEALTHY</small>
+
+                        <h3>Care With Love</h3>
+
+                        <span class="home-discover-link">
+                            Discover Pet Care →
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Gallery -->
+
+                <a href="gallery.html"
+                   class="home-discover-card">
+
+                    <img src="../Images/gallery/g1.jpg"
+                         alt="Beautiful moments with pets"
+                         loading="lazy">
+
+                    <div class="home-discover-overlay"></div>
+
+                    <span class="home-discover-number">
+                        03
+                    </span>
+
+                    <div class="home-discover-content">
+
+                        <small>BEAUTIFUL MEMORIES</small>
+
+                        <h3>Little Moments</h3>
+
+                        <span class="home-discover-link">
+                            Explore Gallery →
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ADOPTION SECTION
+        ========================== -->
+
+        <section class="section home-adoption-section">
+
+            <div class="adoption-new">
+
+                <!-- Your Cats Photo -->
+
+                <div class="adoption-photo">
+
+                    <img src="../Images/home/azel.jpg"
+                         alt="Lovely cats at Pet Paradise"
+                         loading="lazy">
+
+                </div>
+
+
+                <!-- Adoption Content -->
+
+                <div class="adoption-content">
+
+                    <small>A FOREVER HOME</small>
+
+                    <h2>
+                        Love begins with
+                        <em>a little paw.</em>
+                    </h2>
+
+                    <p>
+                        Give a little friend a second
+                        chance at happiness.
+                    </p>
+
+                    <a href="adoption.html" class="btn">
+                        Find Your Friend →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FINAL QUOTE
+        ========================== -->
+
+        <section class="home-quote">
+
+            <!-- Decorative Paw Prints -->
+
+            <span class="home-quote-paw paw-one"
+                  aria-hidden="true">🐾</span>
+
+            <span class="home-quote-paw paw-two"
+                  aria-hidden="true">🐾</span>
+
+            <span class="home-quote-paw paw-three"
+                  aria-hidden="true">🐾</span>
+
+
+            <div class="home-quote-content">
+
+                <span class="home-quote-heart"
+                      aria-hidden="true">
+                    ♡
+                </span>
+
+                <small>IT'S THE LITTLE THINGS</small>
+
+                <h2>
+                    The smallest paws leave
+                    <br>
+                    the biggest prints
+                    <em>on our hearts.</em>
+                </h2>
+
+                <span class="home-quote-line"></span>
+
+                <p>WITH LOVE, PET PARADISE</p>
+
+                <a href="about.html"
+                   class="home-story-link">
+                    A little about us →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+
+            <!-- Brand -->
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>
+                    A little paradise for every paw.
+                </p>
+
+                <span class="footer-love">
+                    Made with love ♡
+                </span>
+
+            </div>
+
+
+            <!-- Explore Links -->
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <!-- Discover Links -->
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="adoption.html">Adoption</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <!-- Designers -->
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed By</h3>
+
+                <p>Shaimaa Ghanim</p>
+
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise.
+                All rights reserved.
+            </p>
+
+            <a href="#" class="footer-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         BACK TO TOP
+    ========================== -->
+
+    <button id="top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- =========================
+         POPUP WINDOW
+    ========================== -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close dialog">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- =========================
+         NOTIFICATIONS
+    ========================== -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

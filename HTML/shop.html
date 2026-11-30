@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body data-page="shop">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">☰</button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html" class="active">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">♡</button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">🌙</button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Shop Hero -->
+
+        <section class="shop-hero">
+
+            <img src="../Images/home/shop_interior.jpg"
+                 alt="Pet Paradise Shop">
+
+            <div class="shop-hero-content">
+
+                <small>HANDPICKED WITH LOVE</small>
+
+                <h1>Little Things.<br>Happy Paws.</h1>
+
+                <p>Everything your little companion deserves.</p>
+
+                <a href="#shop-collection" class="btn">
+                    Explore Shop ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Products -->
+
+        <section class="section shop-section" id="shop-collection">
+
+            <div class="section-heading">
+
+                <small>THE PET PARADISE COLLECTION</small>
+
+                <h2>Find Your Pet's Favorites</h2>
+
+                <p>Choose a category and discover our products.</p>
+
+            </div>
+
+
+            <!-- Category Buttons -->
+
+            <div class="shop-category-tabs">
+
+                <button class="category-tab active"
+                        data-filter="all">
+                    All Products
+                </button>
+
+                <button class="category-tab"
+                        data-filter="food">
+                    🥣 Food
+                </button>
+
+                <button class="category-tab"
+                        data-filter="toys">
+                    🧸 Toys
+                </button>
+
+                <button class="category-tab"
+                        data-filter="collars">
+                    🎀 Collars
+                </button>
+
+                <button class="category-tab"
+                        data-filter="beds">
+                    🛏️ Beds
+                </button>
+
+                <button class="category-tab"
+                        data-filter="cages">
+                    🏡 Cages
+                </button>
+
+                <button class="category-tab"
+                        data-filter="accessories">
+                    ✨ Accessories
+                </button>
+
+            </div>
+
+
+            <!-- Search and Filters -->
+
+            <div class="shop-filters">
+
+                <input type="search"
+                       id="search"
+                       aria-label="Search products"
+                       placeholder="Search products...">
+
+                <select id="category" aria-label="Category">
+
+                    <option value="all">All Categories</option>
+                    <option value="food">Food</option>
+                    <option value="toys">Toys</option>
+                    <option value="collars">Collars</option>
+                    <option value="beds">Beds</option>
+                    <option value="cages">Cages</option>
+                    <option value="accessories">Accessories</option>
+
+                </select>
+
+                <select id="sort" aria-label="Sort products">
+
+                    <option value="default">Featured Products</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+
+                </select>
+
+            </div>
+
+            <p id="product-count" aria-live="polite">12 products</p>
+
+
+            <!-- Product Grid -->
+
+            <div id="productgrid" class="shop-grid">
+
+
+                <!-- 1. Cat Food -->
+
+                <article class="product-card"
+                         data-id="cat-food"
+                         data-category="food"
+                         data-price="18"
+                         data-rating="4.9">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/food.jpg"
+                             alt="Cat food" loading="lazy">
+
+                        <span class="product-badge">Best Seller</span>
+
+                        <button class="product-favorite"
+                                aria-label="Save cat food">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>FOOD</small>
+
+                        <h3>Premium Cat Food</h3>
+
+                        <p>Delicious dry food for cats.</p>
+
+                        <div class="product-rating">★ 4.9</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$18.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 2. Dog Food -->
+
+                <article class="product-card"
+                         data-id="dog-food"
+                         data-category="food"
+                         data-price="22"
+                         data-rating="4.8">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/dog_food.jpg"
+                             alt="Dog food" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save dog food">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>FOOD</small>
+
+                        <h3>Daily Dog Food</h3>
+
+                        <p>Everyday meals for happy dogs.</p>
+
+                        <div class="product-rating">★ 4.8</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$22.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 3. Rope Ball -->
+
+                <article class="product-card"
+                         data-id="play-toy"
+                         data-category="toys"
+                         data-price="8"
+                         data-rating="4.7">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/toy.jpg"
+                             alt="Colorful rope ball" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save rope ball">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>TOYS</small>
+
+                        <h3>Colorful Rope Ball</h3>
+
+                        <p>A colorful toy for playful moments.</p>
+
+                        <div class="product-rating">★ 4.7</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$8.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 4. Plush Toy -->
+
+                <article class="product-card"
+                         data-id="plush-toy"
+                         data-category="toys"
+                         data-price="10"
+                         data-rating="4.8">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/plush_toy.jpg"
+                             alt="Soft teddy bear toy" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save plush toy">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>TOYS</small>
+
+                        <h3>Little Teddy Toy</h3>
+
+                        <p>A soft companion for playtime.</p>
+
+                        <div class="product-rating">★ 4.8</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$10.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 5. Pink Collar -->
+
+                <article class="product-card"
+                         data-id="classic-collar"
+                         data-category="collars"
+                         data-price="12"
+                         data-rating="4.8">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/collar.jpg"
+                             alt="Pink pet collar" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save pink collar">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>COLLARS</small>
+
+                        <h3>Rosy Pink Collar</h3>
+
+                        <p>A lovely touch of everyday style.</p>
+
+                        <div class="product-rating">★ 4.8</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$12.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 6. Brown Collar -->
+
+                <article class="product-card"
+                         data-id="soft-collar"
+                         data-category="collars"
+                         data-price="15"
+                         data-rating="4.9">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/brown_collar.jpg"
+                             alt="Brown leather collar" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save brown collar">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>COLLARS</small>
+
+                        <h3>Classic Brown Collar</h3>
+
+                        <p>A timeless adjustable collar.</p>
+
+                        <div class="product-rating">★ 4.9</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$15.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 7. Round Bed -->
+
+                <article class="product-card"
+                         data-id="cozy-bed"
+                         data-category="beds"
+                         data-price="25"
+                         data-rating="5">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/bed.jpg"
+                             alt="Round beige pet bed" loading="lazy">
+
+                        <span class="product-badge">Popular</span>
+
+                        <button class="product-favorite"
+                                aria-label="Save round bed">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>BEDS</small>
+
+                        <h3>Cozy Round Bed</h3>
+
+                        <p>A cozy little corner for sweet dreams.</p>
+
+                        <div class="product-rating">★ 5.0</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$25.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 8. Rectangle Bed -->
+
+                <article class="product-card"
+                         data-id="large-bed"
+                         data-category="beds"
+                         data-price="35"
+                         data-rating="4.9">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/rectangle_bed.jpg"
+                             alt="Rectangular pet bed" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save comfort bed">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>BEDS</small>
+
+                        <h3>Luxury Comfort Bed</h3>
+
+                        <p>Extra room for peaceful naps.</p>
+
+                        <div class="product-rating">★ 4.9</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$35.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 9. Bird Cage -->
+
+                <article class="product-card"
+                         data-id="bird-cage"
+                         data-category="cages"
+                         data-price="45"
+                         data-rating="4.7">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/bird_cage.jpg"
+                             alt="Bird cage with perches" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save bird cage">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>CAGES</small>
+
+                        <h3>Bird Habitat</h3>
+
+                        <p>A habitat for feathered companions.</p>
+
+                        <div class="product-rating">★ 4.7</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$45.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 10. Small Animal Cage -->
+
+                <article class="product-card"
+                         data-id="small-habitat"
+                         data-category="cages"
+                         data-price="55"
+                         data-rating="4.8">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/cage.jpg"
+                             alt="Small animal cage" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save animal cage">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>CAGES</small>
+
+                        <h3>Small Animal Habitat</h3>
+
+                        <p>Choose a size suitable for your pet.</p>
+
+                        <div class="product-rating">★ 4.8</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$55.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 11. Grooming Brush -->
+
+                <article class="product-card"
+                         data-id="pet-accessory"
+                         data-category="accessories"
+                         data-price="9"
+                         data-rating="4.6">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/accessory.jpg"
+                             alt="Pink grooming brush" loading="lazy">
+
+                        <button class="product-favorite"
+                                aria-label="Save grooming brush">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>ACCESSORIES</small>
+
+                        <h3>Soft Grooming Brush</h3>
+
+                        <p>A little essential for grooming time.</p>
+
+                        <div class="product-rating">★ 4.6</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$9.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 12. Feeding Bowls -->
+
+                <article class="product-card"
+                         data-id="pet-set"
+                         data-category="accessories"
+                         data-price="20"
+                         data-rating="4.8">
+
+                    <div class="product-image">
+
+                        <img src="../Images/products/pet_bowls.jpg"
+                             alt="Ceramic feeding bowls" loading="lazy">
+
+                        <span class="product-badge">New</span>
+
+                        <button class="product-favorite"
+                                aria-label="Save feeding bowls">♡</button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small>ACCESSORIES</small>
+
+                        <h3>Ceramic Feeding Set</h3>
+
+                        <p>Lovely bowls for food and water.</p>
+
+                        <div class="product-rating">★ 4.8</div>
+
+                        <div class="product-bottom">
+
+                            <strong class="product-price">$20.00</strong>
+
+                            <button class="add-cart">Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- No Results -->
+
+            <p id="no-results" hidden>
+                No products found. Try another category.
+            </p>
+
+            <p class="shop-note">
+                Educational project. All prices and ratings
+                are for demonstration only.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>A little paradise for every paw.</p>
+
+                <span class="footer-love">Made with love ♡</span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="adoption.html">Adoption</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed By</h3>
+
+                <p>Shaimaa Ghanim</p>
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Pet Paradise. All rights reserved.</p>
+
+            <a href="#" class="footer-top">Back to top ↑</a>
+
+        </div>
+
+    </footer>
+
+
+    <button id="top" aria-label="Back to top">↑</button>
+
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close dialog">×</button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <div id="toast" role="status"></div>
+
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

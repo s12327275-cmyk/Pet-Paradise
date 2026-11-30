@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pets | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body data-page="pets">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">☰</button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html" class="active">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">♡</button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">🌙</button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Welcome Section -->
+
+        <section class="pet-welcome">
+
+            <small>THE LITTLE FRIENDS CLUB</small>
+
+            <h1>
+                Meet your new
+                <br>
+                <em>best friend.</em>
+            </h1>
+
+            <p>
+                Big personalities. Little paws. Endless love.
+            </p>
+
+            <a href="#pet-collection" class="btn">
+                Meet the Pets ↓
+            </a>
+
+        </section>
+
+
+        <!-- Pets Collection -->
+
+        <section class="pet-collection" id="pet-collection">
+
+            <div class="pet-heading">
+
+                <small>FIND YOUR COMPANION</small>
+
+                <h2>Who stole your heart?</h2>
+
+                <p>Choose your favorite kind of little friend.</p>
+
+            </div>
+
+
+            <!-- Animal Categories -->
+
+            <div class="pet-types">
+
+                <button type="button"
+                        class="pet-type active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    <span>🐾</span>
+                    All Pets
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="cats">
+                    <span>🐱</span>
+                    Cats
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="dogs">
+                    <span>🐶</span>
+                    Dogs
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="birds">
+                    <span>🐦</span>
+                    Birds
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="rabbits">
+                    <span>🐰</span>
+                    Rabbits
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="hamsters">
+                    <span>🐹</span>
+                    Hamsters
+                </button>
+
+                <button type="button"
+                        class="pet-type"
+                        data-filter="fish">
+                    <span>🐠</span>
+                    Fish
+                </button>
+
+            </div>
+
+
+            <!-- Search and Filter -->
+
+            <div class="pet-searchbar">
+
+                <input type="search"
+                       id="search"
+                       placeholder="Search by name or breed..."
+                       aria-label="Search pets">
+
+                <select id="category" aria-label="Animal category">
+
+                    <option value="all">All Animals</option>
+                    <option value="cats">Cats</option>
+                    <option value="dogs">Dogs</option>
+                    <option value="birds">Birds</option>
+                    <option value="rabbits">Rabbits</option>
+                    <option value="hamsters">Hamsters</option>
+                    <option value="fish">Fish</option>
+
+                </select>
+
+                <p id="pet-count" aria-live="polite">
+                    12 pets
+                </p>
+
+            </div>
+
+
+            <!-- Animal Cards -->
+
+            <div class="pets-grid" id="petgrid">
+
+
+                <!-- 1. Luna -->
+
+                <article class="pet-card"
+                         data-id="luna"
+                         data-category="cats">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/cats/cat1.jpg"
+                             alt="Luna the cat"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Luna">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Cat</span>
+
+                        <h3>Luna</h3>
+
+                        <p class="pet-breed">British Shorthair</p>
+
+                        <p class="pet-age">2 years old</p>
+
+                        <p class="pet-description">
+                            A gentle and playful little cat
+                            who loves quiet afternoons.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 2. Milo -->
+
+                <article class="pet-card"
+                         data-id="milo"
+                         data-category="cats">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/cats/cat2.jpg"
+                             alt="Milo the cat"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Milo">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Cat</span>
+
+                        <h3>Milo</h3>
+
+                        <p class="pet-breed">Domestic Shorthair</p>
+
+                        <p class="pet-age">1 year old</p>
+
+                        <p class="pet-description">
+                            Curious, friendly and always
+                            ready for a little adventure.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 3. Max -->
+
+                <article class="pet-card"
+                         data-id="max"
+                         data-category="dogs">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/dogs/dog1.jpg"
+                             alt="Max the dog"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Max">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Dog</span>
+
+                        <h3>Max</h3>
+
+                        <p class="pet-breed">Golden Retriever</p>
+
+                        <p class="pet-age">1 year old</p>
+
+                        <p class="pet-description">
+                            A happy and energetic companion
+                            who enjoys outdoor activities.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 4. Bella -->
+
+                <article class="pet-card"
+                         data-id="bella"
+                         data-category="dogs">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/dogs/dog2.jpg"
+                             alt="Bella the dog"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Bella">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Dog</span>
+
+                        <h3>Bella</h3>
+
+                        <p class="pet-breed">Small Companion Dog</p>
+
+                        <p class="pet-age">8 months old</p>
+
+                        <p class="pet-description">
+                            Sweet, affectionate and full
+                            of adorable little moments.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 5. Kiwi -->
+
+                <article class="pet-card"
+                         data-id="kiwi"
+                         data-category="birds">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/birds/budgie.jpg"
+                             alt="Kiwi the bird"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Kiwi">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Bird</span>
+
+                        <h3>Kiwi</h3>
+
+                        <p class="pet-breed">Budgerigar</p>
+
+                        <p class="pet-age">6 months old</p>
+
+                        <p class="pet-description">
+                            A cheerful little bird
+                            with colorful feathers.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 6. Sunny -->
+
+                <article class="pet-card"
+                         data-id="sunny"
+                         data-category="birds">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/birds/cockatiel.jpg"
+                             alt="Sunny the bird"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Sunny">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Bird</span>
+
+                        <h3>Sunny</h3>
+
+                        <p class="pet-breed">Cockatiel</p>
+
+                        <p class="pet-age">1 year old</p>
+
+                        <p class="pet-description">
+                            A curious companion with
+                            a lovely little personality.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 7. Snowy -->
+
+                <article class="pet-card"
+                         data-id="snowy"
+                         data-category="rabbits">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/rabbits/rabbit1.jpg"
+                             alt="Snowy the rabbit"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Snowy">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Rabbit</span>
+
+                        <h3>Snowy</h3>
+
+                        <p class="pet-breed">Domestic Rabbit</p>
+
+                        <p class="pet-age">8 months old</p>
+
+                        <p class="pet-description">
+                            A soft and gentle rabbit
+                            who enjoys exploring.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 8. Coco -->
+
+                <article class="pet-card"
+                         data-id="coco"
+                         data-category="rabbits">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/rabbits/rabbit2.jpg"
+                             alt="Coco the rabbit"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Coco">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Rabbit</span>
+
+                        <h3>Coco</h3>
+
+                        <p class="pet-breed">Domestic Rabbit</p>
+
+                        <p class="pet-age">1 year old</p>
+
+                        <p class="pet-description">
+                            A fluffy little companion
+                            with an adorable personality.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 9. Peanut -->
+
+                <article class="pet-card"
+                         data-id="peanut"
+                         data-category="hamsters">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/hamsters/hamster1.jpg"
+                             alt="Peanut the hamster"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Peanut">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Hamster</span>
+
+                        <h3>Peanut</h3>
+
+                        <p class="pet-breed">Syrian Hamster</p>
+
+                        <p class="pet-age">4 months old</p>
+
+                        <p class="pet-description">
+                            A tiny explorer who enjoys
+                            tunnels and cozy hiding places.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 10. Cookie -->
+
+                <article class="pet-card"
+                         data-id="cookie"
+                         data-category="hamsters">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/hamsters/hamster2.jpg"
+                             alt="Cookie the hamster"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Cookie">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Hamster</span>
+
+                        <h3>Cookie</h3>
+
+                        <p class="pet-breed">Hamster</p>
+
+                        <p class="pet-age">5 months old</p>
+
+                        <p class="pet-description">
+                            Small, curious and full
+                            of little adventures.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 11. Goldie -->
+
+                <article class="pet-card"
+                         data-id="goldie"
+                         data-category="fish">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/fish/goldfish.jpg"
+                             alt="Goldie the fish"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Goldie">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Fish</span>
+
+                        <h3>Goldie</h3>
+
+                        <p class="pet-breed">Goldfish</p>
+
+                        <p class="pet-age">1 year old</p>
+
+                        <p class="pet-description">
+                            A beautiful golden fish
+                            with graceful movements.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- 12. Bubbles -->
+
+                <article class="pet-card"
+                         data-id="bubbles"
+                         data-category="fish">
+
+                    <div class="pet-image">
+
+                        <img src="../Images/fish/betta.jpg"
+                             alt="Bubbles the fish"
+                             loading="lazy">
+
+                        <button class="favorite-btn"
+                                aria-label="Save Bubbles">♡</button>
+
+                    </div>
+
+                    <div class="pet-info">
+
+                        <span class="pet-tag">Fish</span>
+
+                        <h3>Bubbles</h3>
+
+                        <p class="pet-breed">Betta Fish</p>
+
+                        <p class="pet-age">6 months old</p>
+
+                        <p class="pet-description">
+                            A colorful little fish
+                            with beautiful flowing fins.
+                        </p>
+
+                        <button class="details-btn">
+                            View Details →
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- No Search Results -->
+
+            <div id="no-results" hidden>
+
+                <span>🐾</span>
+
+                <h3>No pets found</h3>
+
+                <p>Try another name or animal category.</p>
+
+                <button id="reset-pets" class="btn">
+                    Show All Pets
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Adoption Invitation -->
+
+        <section class="pet-adoption">
+
+            <div>
+
+                <small>MAKE A DIFFERENCE</small>
+
+                <h2>Give a little paw a forever home.</h2>
+
+                <p>Every little friend deserves love.</p>
+
+            </div>
+
+            <a href="adoption.html" class="btn">
+                Explore Adoption →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>A little paradise for every paw.</p>
+
+                <span class="footer-love">
+                    Made with love ♡
+                </span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="adoption.html">Adoption</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed By</h3>
+
+                <p>Shaimaa Ghanim</p>
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Pet Paradise. All rights reserved.</p>
+
+            <a href="#" class="footer-top">Back to top ↑</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top -->
+
+    <button id="top" aria-label="Back to top">↑</button>
+
+
+    <!-- Popup -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close dialog">×</button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- Notifications -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pet Care | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+<body data-page="care">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html" class="active"
+               aria-current="page">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Care Hero -->
+
+        <section class="care-hero">
+
+            <img src="../Images\home\azel.jpg"
+                 alt="Happy little companions"
+                 class="care-hero-image">
+
+            <div class="care-hero-overlay"></div>
+
+            <div class="care-hero-content">
+
+                <small>THE LITTLE THINGS MATTER</small>
+
+                <h1>
+                    Happy Pets,
+                    <br>
+                    <em>Healthy Lives.</em>
+                </h1>
+
+                <p>
+                    A little care makes a big difference.
+                </p>
+
+                <a href="#care-essentials" class="btn">
+                    Discover Pet Care ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Everyday Essentials -->
+
+        <section class="section" id="care-essentials">
+
+            <div class="section-heading">
+
+                <small>LOVE IN EVERY DETAIL</small>
+
+                <h2>Everyday Essentials</h2>
+
+                <p>
+                    Four little steps to a happier companion.
+                </p>
+
+            </div>
+
+            <div class="care-essentials-grid">
+
+                <article class="care-essential">
+
+                    <span class="care-number">01</span>
+
+                    <div class="care-symbol">🥣</div>
+
+                    <h3>Nutrition</h3>
+
+                    <p>
+                        Provide balanced food, suitable portions
+                        and fresh drinking water.
+                    </p>
+
+                </article>
+
+
+                <article class="care-essential">
+
+                    <span class="care-number">02</span>
+
+                    <div class="care-symbol">🛁</div>
+
+                    <h3>Grooming</h3>
+
+                    <p>
+                        Keep your companion clean, comfortable
+                        and well groomed.
+                    </p>
+
+                </article>
+
+
+                <article class="care-essential">
+
+                    <span class="care-number">03</span>
+
+                    <div class="care-symbol">🩺</div>
+
+                    <h3>Health</h3>
+
+                    <p>
+                        Schedule regular veterinary checkups
+                        and monitor changes in behavior.
+                    </p>
+
+                </article>
+
+
+                <article class="care-essential">
+
+                    <span class="care-number">04</span>
+
+                    <div class="care-symbol">🎾</div>
+
+                    <h3>Exercise</h3>
+
+                    <p>
+                        Encourage safe movement, playtime
+                        and mental stimulation.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Interactive Animal Care -->
+
+        <section class="section" id="animal-care">
+
+            <div class="section-heading">
+
+                <small>MADE FOR YOUR LITTLE FRIEND</small>
+
+                <h2>Choose Your Companion</h2>
+
+                <p>
+                    Select your pet to discover personalized care tips.
+                </p>
+
+            </div>
+
+
+            <!-- Animal Selection -->
+
+            <div class="care-animal-tabs">
+
+                <button type="button"
+                        class="care-animal-btn active"
+                        data-care="cats"
+                        aria-pressed="true">
+
+                    <img src="../Images/cats/cat1.jpg"
+                         alt="Cat">
+
+                    <span>Cats</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="care-animal-btn"
+                        data-care="dogs"
+                        aria-pressed="false">
+
+                    <img src="../Images/dogs/dog1.jpg"
+                         alt="Dog">
+
+                    <span>Dogs</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="care-animal-btn"
+                        data-care="birds"
+                        aria-pressed="false">
+
+                    <img src="../Images/birds/budgie.jpg"
+                         alt="Bird">
+
+                    <span>Birds</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="care-animal-btn"
+                        data-care="rabbits"
+                        aria-pressed="false">
+
+                    <img src="../Images/rabbits/rabbit1.jpg"
+                         alt="Rabbit">
+
+                    <span>Rabbits</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="care-animal-btn"
+                        data-care="hamsters"
+                        aria-pressed="false">
+
+                    <img src="../Images/hamsters/hamster1.jpg"
+                         alt="Hamster">
+
+                    <span>Hamsters</span>
+
+                </button>
+
+
+                <button type="button"
+                        class="care-animal-btn"
+                        data-care="fish"
+                        aria-pressed="false">
+
+                    <img src="../Images/fish/goldfish.jpg"
+                         alt="Fish">
+
+                    <span>Fish</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Cat Care -->
+
+            <article class="care-panel"
+                     data-animal="cats">
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/cats/cat1.jpg"
+                         alt="Beautiful cat">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE CAT CARE GUIDE</small>
+
+                    <h2>Happy Little Whiskers</h2>
+
+                    <p>
+                        Cats love comfort, independence
+                        and playful moments.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Provide fresh water and balanced cat food.</li>
+
+                        <li>Clean the litter box every day.</li>
+
+                        <li>Offer scratching posts and safe toys.</li>
+
+                        <li>Brush their fur when needed.</li>
+
+                        <li>Schedule regular veterinary visits.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Cat Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Dog Care -->
+
+            <article class="care-panel"
+                     data-animal="dogs"
+                     hidden>
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/dogs/dog1.jpg"
+                         alt="Happy dog">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE DOG CARE GUIDE</small>
+
+                    <h2>Happy Tails, Happy Hearts</h2>
+
+                    <p>
+                        Dogs thrive with companionship,
+                        activity and a consistent routine.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Provide suitable daily walks.</li>
+
+                        <li>Choose balanced dog food.</li>
+
+                        <li>Keep fresh water available.</li>
+
+                        <li>Practice positive training.</li>
+
+                        <li>Provide a comfortable sleeping area.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Dog Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Bird Care -->
+
+            <article class="care-panel"
+                     data-animal="birds"
+                     hidden>
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/birds/budgie.jpg"
+                         alt="Beautiful bird">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE BIRD CARE GUIDE</small>
+
+                    <h2>Little Wings, Big Happiness</h2>
+
+                    <p>
+                        Birds need social interaction,
+                        enrichment and a safe environment.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Provide a spacious enclosure.</li>
+
+                        <li>Replace drinking water daily.</li>
+
+                        <li>Offer species-appropriate food.</li>
+
+                        <li>Provide safe toys and perches.</li>
+
+                        <li>Allow suitable supervised exercise.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Bird Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Rabbit Care -->
+
+            <article class="care-panel"
+                     data-animal="rabbits"
+                     hidden>
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/rabbits/rabbit1.jpg"
+                         alt="Cute rabbit">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE RABBIT CARE GUIDE</small>
+
+                    <h2>Little Hops, Lots of Love</h2>
+
+                    <p>
+                        Rabbits need space, gentle attention
+                        and a fiber-rich diet.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Provide unlimited suitable hay.</li>
+
+                        <li>Keep fresh water available.</li>
+
+                        <li>Offer plenty of exercise space.</li>
+
+                        <li>Provide safe hiding places.</li>
+
+                        <li>Handle your rabbit gently.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Rabbit Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Hamster Care -->
+
+            <article class="care-panel"
+                     data-animal="hamsters"
+                     hidden>
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/hamsters/hamster1.jpg"
+                         alt="Little hamster">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE HAMSTER CARE GUIDE</small>
+
+                    <h2>Tiny Paws, Big Adventures</h2>
+
+                    <p>
+                        Hamsters love exploring, burrowing
+                        and resting in a peaceful habitat.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Provide deep and safe bedding.</li>
+
+                        <li>Choose a suitable solid exercise wheel.</li>
+
+                        <li>Offer safe chew toys.</li>
+
+                        <li>Respect their natural sleeping habits.</li>
+
+                        <li>Provide suitable food and fresh water.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Hamster Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- Fish Care -->
+
+            <article class="care-panel"
+                     data-animal="fish"
+                     hidden>
+
+                <div class="care-panel-photo">
+
+                    <img src="../Images/fish/goldfish.jpg"
+                         alt="Beautiful goldfish">
+
+                </div>
+
+                <div class="care-panel-content">
+
+                    <small>THE FISH CARE GUIDE</small>
+
+                    <h2>A Peaceful Little World</h2>
+
+                    <p>
+                        Fish need clean water, suitable
+                        temperatures and enough swimming space.
+                    </p>
+
+                    <ul class="care-checklist">
+
+                        <li>Cycle the aquarium before adding fish.</li>
+
+                        <li>Test water quality regularly.</li>
+
+                        <li>Maintain suitable water temperature.</li>
+
+                        <li>Avoid overfeeding.</li>
+
+                        <li>Perform appropriate partial water changes.</li>
+
+                    </ul>
+
+                    <a href="shop.html" class="btn">
+                        Shop Fish Essentials
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Daily Care Routine -->
+
+        <section class="care-routine-section">
+
+            <div class="section">
+
+                <div class="section-heading">
+
+                    <small>SMALL MOMENTS, BIG LOVE</small>
+
+                    <h2>A Little Care Every Day</h2>
+
+                    <p>
+                        Adapt your routine to your companion's needs.
+                    </p>
+
+                </div>
+
+                <div class="care-routine-grid">
+
+                    <article class="care-routine-card">
+
+                        <span class="routine-icon">🌤️</span>
+
+                        <small>START THE DAY</small>
+
+                        <h3>Morning</h3>
+
+                        <p>
+                            Fresh water, feeding and a clean habitat.
+                        </p>
+
+                    </article>
+
+
+                    <article class="care-routine-card">
+
+                        <span class="routine-icon">☀️</span>
+
+                        <small>MAKE TIME FOR LOVE</small>
+
+                        <h3>Afternoon</h3>
+
+                        <p>
+                            Suitable playtime, exercise and enrichment.
+                        </p>
+
+                    </article>
+
+
+                    <article class="care-routine-card">
+
+                        <span class="routine-icon">🌙</span>
+
+                        <small>REST AND RELAX</small>
+
+                        <h3>Evening</h3>
+
+                        <p>
+                            Check food, water and resting areas.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Veterinary Advice -->
+
+        <section class="section">
+
+            <div class="care-health-box">
+
+                <div class="care-health-icon">
+                    🩺
+                </div>
+
+                <div>
+
+                    <small>HEALTH COMES FIRST</small>
+
+                    <h2>Know When to Ask for Help</h2>
+
+                    <p>
+                        Contact a veterinarian if your pet shows
+                        unusual changes in appetite, behavior,
+                        energy or signs of illness.
+                    </p>
+
+                    <p>
+                        Difficulty breathing, collapse or severe
+                        injuries require immediate veterinary attention.
+                    </p>
+
+                    <small class="care-disclaimer">
+                        Educational information only.
+                        Not a substitute for veterinary advice.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Frequently Asked Questions -->
+
+        <section class="section care-faq-section">
+
+            <div class="section-heading">
+
+                <small>WE ARE HERE TO HELP</small>
+
+                <h2>Frequently Asked Questions</h2>
+
+            </div>
+
+            <div class="care-faq-list">
+
+                <details name="pet-care-faq">
+
+                    <summary>
+                        How often should I feed my pet?
+                    </summary>
+
+                    <p>
+                        Feeding frequency depends on your pet's
+                        species, age, size and health.
+                        Follow appropriate feeding guidelines.
+                    </p>
+
+                </details>
+
+
+                <details name="pet-care-faq">
+
+                    <summary>
+                        How often should I groom my pet?
+                    </summary>
+
+                    <p>
+                        Grooming needs depend on the species
+                        and coat type. Long-haired pets may
+                        require more frequent brushing.
+                    </p>
+
+                </details>
+
+
+                <details name="pet-care-faq">
+
+                    <summary>
+                        Can I give human food to my pet?
+                    </summary>
+
+                    <p>
+                        Some human foods are harmful to animals.
+                        Check with a veterinarian before
+                        introducing unfamiliar foods.
+                    </p>
+
+                </details>
+
+
+                <details name="pet-care-faq">
+
+                    <summary>
+                        How can I keep my pet happy?
+                    </summary>
+
+                    <p>
+                        Provide balanced nutrition, a safe habitat,
+                        suitable exercise and appropriate
+                        social interaction.
+                    </p>
+
+                </details>
+
+
+                <details name="pet-care-faq">
+
+                    <summary>
+                        Where can I find pet care products?
+                    </summary>
+
+                    <p>
+                        Explore our shop for food, toys,
+                        grooming supplies and accessories.
+
+                        <a href="shop.html">
+                            Visit Our Shop →
+                        </a>
+
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- Final Invitation -->
+
+        <section class="section">
+
+            <div class="care-shop-banner">
+
+                <div>
+
+                    <small>MADE WITH LOVE</small>
+
+                    <h2>Everything Your Little Friend Needs.</h2>
+
+                    <p>
+                        Discover essentials for happier,
+                        healthier little companions.
+                    </p>
+
+                </div>
+
+                <a href="shop.html" class="btn">
+                    Explore Our Shop →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- New Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>
+                    A cozy little world for animal lovers
+                    and their beautiful companions.
+                </p>
+
+                <span class="footer-love">
+                    Little paws. Big love.
+                </span>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="adoption.html">Adoption</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed With Love</h3>
+
+                <p>Shaimaa Ghanim</p>
+
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project · 2026</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise.
+                All rights reserved.
+            </p>
+
+            <a href="#" class="footer-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top -->
+
+    <button id="top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- Popup -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- Notifications -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+
+<body data-page="contact">
+
+    <!-- Header -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
+
+        <button id="menu" aria-label="Toggle menu">
+            ☰
+        </button>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+
+            <a href="contact.html"
+               class="active"
+               aria-current="page">
+                Contact
+            </a>
+
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" aria-label="Dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Contact Introduction -->
+
+        <section class="connect-intro">
+
+            <span class="connect-decoration">✧</span>
+
+            <small>WE'D LOVE TO HEAR FROM YOU</small>
+
+            <h1>
+                Let's Get in <em>Touch.</em>
+            </h1>
+
+            <p>
+                Every beautiful friendship begins
+                with a little hello.
+            </p>
+
+        </section>
+
+
+        <!-- Contact Section -->
+
+        <section class="connect-section">
+
+            <div class="connect-layout">
+
+
+                <!-- Contact Information -->
+
+                <aside class="connect-info">
+
+                    <small>OUR LITTLE PARADISE</small>
+
+                    <h2>Say Hello!</h2>
+
+                    <p class="connect-description">
+                        Have a question, a suggestion,
+                        or just want to talk about pets?
+                        We're always happy to hear from you.
+                    </p>
+
+
+                    <div class="connect-info-item">
+
+                        <span class="connect-icon">📍</span>
+
+                        <div>
+
+                            <h3>Our Location</h3>
+
+                            <p> Palestine</p>
+
+                            <small>Pet Paradise Demo Store</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="connect-info-item">
+
+                        <span class="connect-icon">✉</span>
+
+                        <div>
+
+                            <h3>Email Address</h3>
+
+                            <p>hello@petparadise.example</p>
+
+                            <small>Demonstration email</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="connect-info-item">
+
+                        <span class="connect-icon">◷</span>
+
+                        <div>
+
+                            <h3>Opening Hours</h3>
+
+                            <p>Monday – Saturday</p>
+
+                            <p>9:00 AM – 6:00 PM</p>
+
+                            <p>Sunday: 10 AM – 4 PM</p>
+
+                            <small>Sample store hours</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="connect-photo">
+
+                        <img src="../Images\home\shop_interior.jpg"
+                             alt="Lovely little companions"
+                             loading="lazy">
+
+                        <div class="connect-photo-caption">
+
+                            <span>♡</span>
+
+                            <p>Little paws. Big love.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Social Media -->
+
+                    <div class="connect-social">
+
+                        <h3>Explore Social Media</h3>
+
+                        <div class="connect-social-links">
+
+                            <a href="https://www.facebook.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Facebook">
+                                f
+                            </a>
+
+                            <a href="https://www.instagram.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Instagram">
+                                ◎
+                            </a>
+
+                            <a href="https://www.tiktok.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="TikTok">
+                                ♪
+                            </a>
+
+                            <a href="https://www.youtube.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="YouTube">
+                                ▶
+                            </a>
+
+                        </div>
+
+                        <small>
+                            Platform links, not official store accounts.
+                        </small>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- Contact Form -->
+
+                <div class="connect-form-box">
+
+                    <small class="connect-label">
+                        DROP US A LITTLE NOTE
+                    </small>
+
+                    <h2>Send a Message</h2>
+
+                    <p class="connect-form-description">
+                        Fill in your details and tell us
+                        how we can help.
+                    </p>
+
+
+                    <form id="contactForm"
+                          class="connect-form">
+
+
+                        <!-- Full Name -->
+
+                        <div class="connect-field">
+
+                            <label for="contact-name">
+                                Full Name <span>*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="contact-name"
+                                   name="name"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   minlength="3"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Email -->
+
+                        <div class="connect-field">
+
+                            <label for="contact-email">
+                                Email Address <span>*</span>
+                            </label>
+
+                            <input type="email"
+                                   id="contact-email"
+                                   name="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Phone -->
+
+                        <div class="connect-field">
+
+                            <label for="contact-phone">
+                                Phone Number <span>*</span>
+                            </label>
+
+                            <input type="tel"
+                                   id="contact-phone"
+                                   name="phone"
+                                   placeholder="Enter your phone number"
+                                   autocomplete="tel"
+                                   maxlength="20"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Subject -->
+
+                        <div class="connect-field">
+
+                            <label for="contact-subject">
+                                Subject <span>*</span>
+                            </label>
+
+                            <select id="contact-subject"
+                                    name="subject"
+                                    required>
+
+                                <option value="" disabled selected>
+                                    Choose a subject
+                                </option>
+
+                                <option value="General Inquiry">
+                                    General Inquiry
+                                </option>
+
+                                <option value="Pet Information">
+                                    Pet Information
+                                </option>
+
+                                <option value="Product Inquiry">
+                                    Product Inquiry
+                                </option>
+
+                                <option value="Adoption">
+                                    Adoption
+                                </option>
+
+                                <option value="Pet Care">
+                                    Pet Care
+                                </option>
+
+                                <option value="Feedback">
+                                    Feedback &amp; Suggestions
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Message -->
+
+                        <div class="connect-field">
+
+                            <label for="contact-message">
+                                Your Message <span>*</span>
+                            </label>
+
+                            <textarea id="contact-message"
+                                      name="message"
+                                      placeholder="Tell us what's on your mind..."
+                                      rows="6"
+                                      minlength="10"
+                                      maxlength="500"
+                                      required></textarea>
+
+                            <div class="connect-counter">
+
+                                <span>Minimum 10 characters</span>
+
+                                <span id="messageCount">
+                                    0 / 500
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Demo Notice -->
+
+                        <div class="connect-notice">
+
+                            <span>ⓘ</span>
+
+                            <p>
+                                This is an educational demo.
+                                No real message will be sent.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Submit Button -->
+
+                        <button type="submit"
+                                id="sendMessage"
+                                class="connect-submit">
+
+                            <span>Send Message</span>
+
+                            <span>↗</span>
+
+                        </button>
+
+
+                        <!-- Form Result -->
+
+                        <p id="contactResult"
+                           class="connect-result"
+                           role="status"
+                           hidden></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Links -->
+
+        <section class="connect-quick">
+
+            <small>FIND WHAT YOU NEED</small>
+
+            <h2>How Can We Help?</h2>
+
+            <div class="connect-quick-grid">
+
+                <a href="pets.html">
+
+                    <span class="quick-icon">🐾</span>
+
+                    <h3>Meet Our Pets</h3>
+
+                    <p>Find your perfect companion.</p>
+
+                    <span class="quick-arrow">↗</span>
+
+                </a>
+
+                <a href="shop.html">
+
+                    <span class="quick-icon">🛍</span>
+
+                    <h3>Visit Our Shop</h3>
+
+                    <p>Discover all the little essentials.</p>
+
+                    <span class="quick-arrow">↗</span>
+
+                </a>
+
+                <a href="adoption.html">
+
+                    <span class="quick-icon">♡</span>
+
+                    <h3>Adoption Support</h3>
+
+                    <p>Give a little friend a home.</p>
+
+                    <span class="quick-arrow">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Frequently Asked Questions -->
+
+        <section class="connect-faq" id="contact-faq">
+
+            <div class="connect-faq-heading">
+
+                <small>A LITTLE HELP</small>
+
+                <h2>
+                    Frequently Asked
+                    <em>Questions.</em>
+                </h2>
+
+                <p>
+                    Everything you might want to know
+                    about our little paradise.
+                </p>
+
+            </div>
+
+
+            <div class="connect-faq-list">
+
+                <details class="connect-question">
+
+                    <summary>
+                        What animals can I find at Pet Paradise?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Our website features cats, dogs,
+                            birds, rabbits, hamsters and fish.
+                        </p>
+
+                        <a href="pets.html">
+                            Explore Our Pets ↗
+                        </a>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        Can I purchase products online?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            You can browse products and add
+                            items to your shopping cart.
+                            The checkout process is simulated,
+                            and no real payment is collected.
+                        </p>
+
+                        <a href="shop.html">
+                            Visit Our Shop ↗
+                        </a>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        How can I adopt a pet?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Visit our Adoption page, choose
+                            your favorite animal and complete
+                            the sample adoption application.
+                        </p>
+
+                        <a href="adoption.html">
+                            Explore Adoption ↗
+                        </a>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        Where can I find pet care advice?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Our Pet Care page provides helpful
+                            information about nutrition,
+                            grooming, exercise and animal wellness.
+                        </p>
+
+                        <a href="care.html">
+                            Explore Pet Care ↗
+                        </a>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        Can I save my favorite animals?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Click the heart icon on a pet card
+                            to add the animal to your favorites.
+                            Favorites are saved in your browser.
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        Will my shopping cart be saved?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Your shopping cart is stored locally
+                            in your browser so you can return
+                            to your selected products.
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <details class="connect-question">
+
+                    <summary>
+                        Is Pet Paradise a real pet shop?
+                    </summary>
+
+                    <div class="connect-answer">
+
+                        <p>
+                            Pet Paradise is an educational
+                            web development project created
+                            using HTML, CSS and JavaScript.
+                            All transactions and submissions
+                            are simulated.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- Ending Section -->
+
+        <section class="connect-ending">
+
+            <span>♡</span>
+
+            <h2>Little Paws. Big Connections.</h2>
+
+            <p>
+                Thank you for being part of our little paradise.
+            </p>
+
+            <a href="index.html" class="btn">
+                Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Success Dialog -->
+
+    <dialog id="contact-success"
+            class="connect-success"
+            aria-labelledby="success-title">
+
+        <button type="button"
+                id="contact-success-close"
+                aria-label="Close confirmation">
+            ×
+        </button>
+
+        <div class="connect-success-icon">
+            ✓
+        </div>
+
+        <small>THANK YOU FOR YOUR MESSAGE</small>
+
+        <h2 id="success-title">
+            Thank You!
+        </h2>
+
+        <p id="success-text"></p>
+
+        <button type="button"
+                id="contact-done"
+                class="connect-submit">
+            Done
+        </button>
+
+    </dialog>
+
+
+    <!-- Footer -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    🐾 Pet Paradise
+                </a>
+
+                <p>
+                    A cozy little world for animal lovers
+                    and their beautiful companions.
+                </p>
+
+                <span class="footer-love">
+                    Little paws. Big love.
+                </span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Shop</a>
+                <a href="adoption.html">Adoption</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+            <div class="footer-column footer-designers">
+
+                <h3>Designed With Love</h3>
+
+                <p>Shaimaa Ghanim</p>
+
+                <p>Bana Sarhan</p>
+
+                <span>Educational Project · 2026</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise.
+                All rights reserved.
+            </p>
+
+            <a href="#" class="footer-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top -->
+
+    <button id="top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- General Popup -->
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+
+    <!-- Notifications -->
+
+    <div id="toast" role="status"></div>
+
+
+    <!-- JavaScript -->
+
+    <script src="../JavaScript/main.js" defer></script>
+
+</body>
+
+</html>
