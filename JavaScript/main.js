@@ -4021,3 +4021,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* END OF ABOUT US INTERACTION */
 
+/* ==========================================
+   PET PARADISE - WELCOME SCREEN
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Run only on the welcome page
+
+    if (document.body.dataset.page !== "welcome") {
+
+        return;
+
+    }
+
+
+    // Redirect after 2 seconds
+
+    setTimeout(function () {
+
+        window.location.replace("HTML/index.html");
+
+    }, 4500);
+
+});
+

@@ -8931,6 +8931,462 @@ body.dark[data-page="index"] .home-quote-paw {
 
 /* END OF HOME PAGE ADDITIONS */
 
+/* ==========================================
+   PET PARADISE - WELCOME SCREEN
+========================================== */
+
+body[data-page="welcome"] {
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #FAF5EF;
+
+    color: #604334;
+
+}
+
+
+/* Full Screen */
+
+.welcome-screen {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    padding: 30px 20px 100px;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    isolation: isolate;
+
+    background: radial-gradient(
+        ellipse at center,
+        #FFFDFC 0%,
+        #FAF5EF 40%,
+        #EAD6C9 100%
+    );
+
+    text-align: center;
+
+}
+
+
+/* Welcome Content */
+
+.welcome-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 800px;
+
+    animation: welcomeAppear 0.8s ease both;
+
+}
+
+
+/* Paw Logo */
+
+.welcome-logo {
+
+    font-size: 75px;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    animation: welcomeFloat 1.5s ease-in-out infinite;
+
+}
+
+
+/* Welcome Label */
+
+.welcome-label {
+
+    display: block;
+
+    color: #A87566;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* Main Title */
+
+.welcome-content h1 {
+
+    color: #604334;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(42px, 8vw, 95px);
+
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    margin: 0;
+
+}
+
+.welcome-content h1 em {
+
+    color: #A87566;
+
+    font-weight: normal;
+
+}
+
+
+/* Tagline */
+
+.welcome-tagline {
+
+    color: #92776A;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(18px, 3vw, 25px);
+
+    font-style: italic;
+
+    margin: 18px 0 0;
+
+}
+
+
+/* ==========================================
+   LOADING BAR
+========================================== */
+
+.welcome-progress {
+
+    width: 180px;
+
+    height: 3px;
+
+    background: #EAD6C9;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 40px auto 15px;
+
+}
+
+.welcome-progress-fill {
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #C99587,
+        #A87566
+    );
+
+    animation: welcomeLoading 2s linear forwards;
+
+}
+
+.welcome-loading {
+
+    color: #92776A;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    margin: 0;
+
+}
+
+
+/* Skip Button */
+
+.welcome-skip {
+
+    display: inline-block;
+
+    color: #604334;
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+    border-bottom: 1px solid #A87566;
+
+    padding-bottom: 5px;
+
+    margin-top: 25px;
+
+    transition: color 0.3s ease;
+
+}
+
+.welcome-skip:hover {
+
+    color: #A87566;
+
+}
+
+
+/* ==========================================
+   DECORATIVE PAW PRINTS
+========================================== */
+
+.welcome-paw {
+
+    position: absolute;
+
+    z-index: 0;
+
+    opacity: 0.06;
+
+    filter: grayscale(1);
+
+    pointer-events: none;
+
+    user-select: none;
+
+}
+
+.welcome-paw-one {
+
+    top: 5%;
+
+    left: 7%;
+
+    font-size: 180px;
+
+    transform: rotate(-30deg);
+
+}
+
+.welcome-paw-two {
+
+    bottom: 5%;
+
+    right: 7%;
+
+    font-size: 230px;
+
+    transform: rotate(25deg);
+
+}
+
+.welcome-paw-three {
+
+    top: 20%;
+
+    right: 20%;
+
+    font-size: 75px;
+
+    transform: rotate(15deg);
+
+}
+
+
+/* ==========================================
+   DESIGNERS CREDIT
+========================================== */
+
+.welcome-credit {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 0;
+
+    right: 0;
+
+    z-index: 2;
+
+    text-align: center;
+
+}
+
+.welcome-credit span {
+
+    color: #A87566;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 15px;
+
+}
+
+.welcome-credit p {
+
+    color: #92776A;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    margin-top: 8px;
+
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes welcomeAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes welcomeFloat {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-10px);
+
+    }
+
+}
+
+@keyframes welcomeLoading {
+
+    from {
+
+        width: 0;
+
+    }
+
+    to {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .welcome-logo {
+
+        font-size: 60px;
+
+    }
+
+    .welcome-label {
+
+        font-size: 10px;
+
+        letter-spacing: 4px;
+
+    }
+
+    .welcome-paw-one {
+
+        font-size: 100px;
+
+    }
+
+    .welcome-paw-two {
+
+        font-size: 130px;
+
+    }
+
+    .welcome-paw-three {
+
+        display: none;
+
+    }
+
+    .welcome-loading {
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-content,
+    .welcome-logo {
+
+        animation: none;
+
+    }
+
+    .welcome-progress-fill {
+
+        animation: none;
+
+        width: 100%;
+
+    }
+
+}
 
 
 
