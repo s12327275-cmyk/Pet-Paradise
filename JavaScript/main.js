@@ -4045,4 +4045,617 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 4500);
 
 });
+/* ==========================================
+   REGISTER - CREATE ACCOUNT
+========================================== */
 
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Run only on the register page
+    if (document.body.dataset.page !== "register") {
+        return;
+    }
+
+    /* ==========================================
+       REGISTER ELEMENTS
+    ========================================== */
+
+    const registerForm = document.getElementById("registerForm");
+
+    const fullName = document.getElementById("register-name");
+    const email = document.getElementById("register-email");
+    const phone = document.getElementById("register-phone");
+
+    const password = document.getElementById("register-password");
+    const confirmPassword = document.getElementById("confirm-password");
+
+    const registerResult = document.getElementById("registerResult");
+    const registerSubmit = document.getElementById("registerSubmit");
+
+    const toggleButtons = document.querySelectorAll(
+        ".auth-toggle-password"
+    );
+
+    if (!registerForm) {
+        return;
+    }
+
+    let isSubmitting = false;
+
+    /* ==========================================
+       SHOW & HIDE PASSWORD
+    ========================================== */
+
+    toggleButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = button.dataset.target;
+            const targetInput = document.getElementById(targetId);
+
+            if (!targetInput) {
+                return;
+            }
+
+            const isHidden = targetInput.type === "password";
+
+            targetInput.type = isHidden ? "text" : "password";
+
+            button.textContent = isHidden ? "Hide" : "Show";
+
+            button.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isHidden)
+            );
+
+        });
+
+    });
+
+    /* ==========================================
+       SHOW RESULT MESSAGE
+    ========================================== */
+
+    function showRegisterMessage(message, type) {
+
+        registerResult.textContent = message;
+
+        registerResult.className = "auth-result " + type;
+
+        registerResult.hidden = false;
+
+    }
+
+    /* ==========================================
+       CLEAR RESULT MESSAGE
+    ========================================== */
+
+    function clearRegisterMessage() {
+
+        registerResult.textContent = "";
+
+        registerResult.className = "auth-result";
+
+        registerResult.hidden = true;
+
+    }
+
+    /* ==========================================
+       INVALID FIELD
+    ========================================== */
+
+    function markInvalid(field, message) {
+
+        field.classList.add("invalid");
+
+        field.setAttribute("aria-invalid", "true");
+
+        showRegisterMessage(message, "error");
+
+        field.focus();
+
+        return false;
+
+    }
+
+    /* ==========================================
+       CLEAR INVALID FIELDS
+    ========================================== */
+
+    const registerFields = [
+        fullName,
+        email,
+        phone,
+        password,
+        confirmPassword
+    ];
+
+    registerFields.forEach(function (field) {
+
+        field.addEventListener("input", function () {
+
+            field.classList.remove("invalid");
+
+            field.removeAttribute("aria-invalid");
+
+            clearRegisterMessage();
+
+        });
+
+    });
+
+    /* ==========================================
+       VALIDATE REGISTER FORM
+    ========================================== */
+
+    function validateRegisterForm() {
+
+        const nameValue = fullName.value.trim();
+
+        const emailValue = email.value.trim();
+
+        const phoneValue = phone.value.trim();
+
+        const passwordValue = password.value;
+
+        const confirmValue = confirmPassword.value;
+
+        registerFields.forEach(function (field) {
+
+            field.classList.remove("invalid");
+
+            field.removeAttribute("aria-invalid");
+
+        });
+
+        clearRegisterMessage();
+
+        // Validate full name
+
+        if (nameValue.length < 3 || nameValue.length > 100) {
+
+            return markInvalid(
+                fullName,
+                "Please enter a name between 3 and 100 characters."
+            );
+
+        }
+
+        // Validate email
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(emailValue)) {
+
+            return markInvalid(
+                email,
+                "Please enter a valid email address."
+            );
+
+        }
+
+        // Validate optional phone number
+
+        if (phoneValue !== "") {
+
+            const phonePattern = /^[+\d\s().-]+$/;
+
+            const phoneDigits = phoneValue.replace(/\D/g, "");
+
+            if (
+                !phonePattern.test(phoneValue) ||
+                phoneDigits.length < 7 ||
+                phoneDigits.length > 15 ||
+                phoneValue.length > 20
+            ) {
+
+                return markInvalid(
+                    phone,
+                    "Please enter a valid phone number."
+                );
+
+            }
+
+        }
+
+        // Validate password length
+
+        if (passwordValue.length < 8) {
+
+            return markInvalid(
+                password,
+                "Password must contain at least 8 characters."
+            );
+
+        }
+
+        if (
+            passwordValue.length > 64 ||
+            new TextEncoder().encode(passwordValue).length > 72
+        ) {
+
+            return markInvalid(
+                password,
+                "Password is too long. Please use a shorter password."
+            );
+
+        }
+
+        // Confirm password
+
+        if (passwordValue !== confirmValue) {
+
+            return markInvalid(
+                confirmPassword,
+                "Passwords do not match."
+            );
+
+        }
+
+        return true;
+
+    }
+
+    /* ==========================================
+       REGISTER FORM SUBMISSION
+    ========================================== */
+
+    registerForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        if (!validateRegisterForm()) {
+            return;
+        }
+
+        if (!registerForm.checkValidity()) {
+
+            registerForm.reportValidity();
+
+            return;
+
+        }
+
+        /* Prepare form data */
+
+        const formData = new FormData(registerForm);
+
+        formData.set("full_name", fullName.value.trim());
+
+        formData.set("email", email.value.trim());
+
+        formData.set("phone", phone.value.trim());
+
+        /* Loading state */
+
+        isSubmitting = true;
+
+        registerSubmit.disabled = true;
+
+        registerSubmit.textContent = "Creating your account...";
+
+        try {
+
+            /* Send data to PHP */
+
+            const response = await fetch(registerForm.action, {
+
+                method: "POST",
+
+                body: formData,
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Accept": "application/json"
+                }
+
+            });
+
+            /* Read PHP response */
+
+            const result = await response.json();
+
+            if (response.ok && result.success === true) {
+
+                showRegisterMessage(
+                    result.message || "Your account was created successfully!",
+                    "success"
+                );
+
+                registerForm.reset();
+
+                /* Reset password visibility */
+
+                toggleButtons.forEach(function (button) {
+
+                    const targetInput = document.getElementById(
+                        button.dataset.target
+                    );
+
+                    if (targetInput) {
+                        targetInput.type = "password";
+                    }
+
+                    button.textContent = "Show";
+
+                    button.setAttribute("aria-label", "Show password");
+
+                    button.setAttribute("aria-pressed", "false");
+
+                });
+
+            } else {
+
+                showRegisterMessage(
+                    result.message || "Registration failed. Please try again.",
+                    "error"
+                );
+
+            }
+
+        } catch (error) {
+
+            showRegisterMessage(
+                "Unable to complete registration. Please try again later.",
+                "error"
+            );
+
+        } finally {
+
+            isSubmitting = false;
+
+            registerSubmit.disabled = false;
+
+            registerSubmit.textContent = "Create Account 🐾";
+
+        }
+
+    });
+
+});
+
+/* ==========================================
+   END OF REGISTER JAVASCRIPT
+========================================== */
+/* ==========================================
+   LOGIN - USER AUTHENTICATION
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (document.body.dataset.page !== "login") {
+        return;
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    const email = document.getElementById("login-email");
+    const password = document.getElementById("login-password");
+    const loginResult = document.getElementById("loginResult");
+    const loginSubmit = document.getElementById("loginSubmit");
+
+    const toggleButtons = document.querySelectorAll(
+        ".auth-toggle-password"
+    );
+
+    if (!loginForm) {
+        return;
+    }
+
+    let isSubmitting = false;
+
+    /* Show & Hide Password */
+
+    toggleButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const target = document.getElementById(
+                button.dataset.target
+            );
+
+            if (!target) {
+                return;
+            }
+
+            const isHidden = target.type === "password";
+
+            target.type = isHidden ? "text" : "password";
+
+            button.textContent = isHidden ? "Hide" : "Show";
+
+            button.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isHidden)
+            );
+
+        });
+
+    });
+
+    /* Display Messages */
+
+    function showLoginMessage(message, type) {
+
+        loginResult.textContent = message;
+
+        loginResult.className = "auth-result " + type;
+
+        loginResult.hidden = false;
+
+    }
+
+    /* Clear Errors */
+
+    [email, password].forEach(function (field) {
+
+        field.addEventListener("input", function () {
+
+            field.classList.remove("invalid");
+
+            field.removeAttribute("aria-invalid");
+
+            loginResult.hidden = true;
+
+        });
+
+    });
+
+    /* Mark Invalid Field */
+
+    function markInvalid(field, message) {
+
+        field.classList.add("invalid");
+
+        field.setAttribute("aria-invalid", "true");
+
+        showLoginMessage(message, "error");
+
+        field.focus();
+
+    }
+
+    /* Submit Login Form */
+
+    loginForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        const emailValue = email.value.trim();
+
+        const passwordValue = password.value;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        /* Validate Email */
+
+        if (!emailPattern.test(emailValue)) {
+
+            markInvalid(
+                email,
+                "Please enter a valid email address."
+            );
+
+            return;
+        }
+
+        /* Validate Password */
+
+        if (passwordValue === "") {
+
+            markInvalid(
+                password,
+                "Please enter your password."
+            );
+
+            return;
+        }
+
+        /* Prepare Data */
+
+        const formData = new FormData(loginForm);
+
+        formData.set("email", emailValue);
+
+        isSubmitting = true;
+
+        loginSubmit.disabled = true;
+
+        loginSubmit.textContent = "Signing in...";
+
+        loginResult.hidden = true;
+
+        let loginSucceeded = false;
+
+        try {
+
+            const response = await fetch(loginForm.action, {
+
+                method: "POST",
+
+                body: formData,
+
+                credentials: "same-origin",
+
+                headers: {
+                    "Accept": "application/json"
+                }
+
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success === true) {
+
+                loginSucceeded = true;
+
+                showLoginMessage(
+                    result.message,
+                    "success"
+                );
+
+                loginForm.reset();
+
+                loginSubmit.textContent = "Welcome Back! 🐾";
+
+                setTimeout(function () {
+
+                    window.location.href = "index.html";
+
+                }, 1500);
+
+            } else {
+
+                showLoginMessage(
+                    result.message || "Login failed.",
+                    "error"
+                );
+
+            }
+
+        } catch (error) {
+
+            showLoginMessage(
+                "Unable to sign in. Please try again later.",
+                "error"
+            );
+
+        } finally {
+
+            if (!loginSucceeded) {
+
+                isSubmitting = false;
+
+                loginSubmit.disabled = false;
+
+                loginSubmit.textContent = "Sign In 🐾";
+
+            }
+
+        }
+
+    });
+
+});
+
+/* ==========================================
+   END OF LOGIN JAVASCRIPT
+========================================== */

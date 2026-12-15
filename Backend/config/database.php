@@ -1,19 +1,27 @@
 <?php
 
-// Pet Paradise - Database Connection
+// Pet Paradise - Secure Database Connection
 
-$host = '127.0.0.1';
-$port = '3307';
-$dbname = 'pet_paradise';
-$username = 'root';
-$password = '';
+$configFile = __DIR__ . '/database.local.php';
+
+if (!is_file($configFile)) {
+    http_response_code(500);
+    exit('Database configuration is missing.');
+}
+
+$config = require $configFile;
 
 try {
 
+    $dsn = "mysql:host={$config['host']};"
+         . "port={$config['port']};"
+         . "dbname={$config['dbname']};"
+         . "charset=utf8mb4";
+
     $pdo = new PDO(
-        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password,
+        $dsn,
+        $config['username'],
+        $config['password'],
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -24,7 +32,9 @@ try {
 } catch (PDOException $e) {
 
     error_log($e->getMessage());
+
     http_response_code(500);
+
     exit('Database connection failed.');
 
 }

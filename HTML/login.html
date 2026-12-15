@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css?v=3">
+
+    <script src="../JavaScript/main.js?v=3" defer></script>
+</head>
+
+<body data-page="login">
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet Paradise
+        </a>
+
+        <button id="menu" type="button" aria-label="Open menu">
+            ☰
+        </button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites" type="button"
+                    aria-label="Favorites">
+                ♡
+            </button>
+
+            <button id="cart" type="button"
+                    aria-label="Shopping cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme" type="button"
+                    aria-label="Change theme">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ==========================================
+         LOGIN PAGE
+    ========================================== -->
+
+    <main class="auth-page login-page">
+
+        <section class="auth-container login-container">
+
+            <!-- LEFT SIDE - IMAGE -->
+
+            <div class="auth-visual">
+
+                <img
+                    src="../Images/home/hero.jpg"
+                    alt="Adorable puppy and kitten"
+                    class="auth-image"
+                >
+
+                <div class="auth-overlay"></div>
+
+                <div class="auth-visual-content">
+
+                    <span class="auth-paw">🐾</span>
+
+                    <span class="auth-small">
+                        YOUR LITTLE PARADISE
+                    </span>
+
+                    <h1>
+                        Happiness starts<br>
+                        with a paw.
+                    </h1>
+
+                    <p>
+                        Welcome back to a place where little paws,
+                        warm hearts, and beautiful friendships
+                        come together.
+                    </p>
+
+                    <div class="auth-benefits">
+
+                        <span>♡ Your favorite companions</span>
+
+                        <span>♡ Your personal shopping experience</span>
+
+                        <span>♡ Your journey with Pet Paradise</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE - LOGIN FORM -->
+
+            <div class="auth-form-side">
+
+                <a href="index.html" class="auth-back">
+                    ← Back to Home
+                </a>
+
+                <div class="auth-heading">
+
+                    <span class="auth-heading-icon">
+                        🐾
+                    </span>
+
+                    <span class="auth-eyebrow">
+                        HAPPY TO SEE YOU AGAIN
+                    </span>
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>
+                        Sign in to your Pet Paradise account.
+                    </p>
+
+                </div>
+
+                <form
+                    id="loginForm"
+                    class="auth-form"
+                    action="../Backend/auth/login.php"
+                    method="POST"
+                >
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="auth-field">
+
+                        <label for="login-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-field">
+
+                        <label for="login-password">
+                            Password
+                        </label>
+
+                        <div class="auth-password-wrapper">
+
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                maxlength="64"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="auth-toggle-password"
+                                data-target="login-password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOGIN RESULT -->
+
+                    <div
+                        id="loginResult"
+                        class="auth-result"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        id="loginSubmit"
+                        class="auth-submit"
+                    >
+                        Sign In 🐾
+                    </button>
+
+                    <!-- REGISTER LINK -->
+
+                    <p class="auth-switch">
+
+                        Don't have an account?
+
+                        <a href="register.html">
+                            Create Account
+                        </a>
+
+                    </p>
+
+                </form>
+
+                <!-- SECURITY MESSAGE -->
+
+                <p class="auth-security">
+                    🔒 Your information is important to us.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="new-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <h2>🐾 Pet Paradise</h2>
+
+                <p>
+                    A little paradise for every pet.
+                    Made with love for animal lovers.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="pets.html">Our Pets</a>
+                <a href="shop.html">Pet Shop</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Helpful Links</h3>
+
+                <a href="care.html">Pet Care</a>
+                <a href="adoption.html">Adoption</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+            <div class="footer-designers">
+
+                <h3>Designed With Love</h3>
+
+                <p>Shaimaa Ghanim</p>
+                <p>Bana Sarhan</p>
+
+                <span>♡ Made with passion</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Pet Paradise. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ==========================================
+         GLOBAL ELEMENTS
+    ========================================== -->
+
+    <button id="top" type="button" aria-label="Back to top">
+        ↑
+    </button>
+
+    <dialog id="modal">
+
+        <button id="close" type="button" aria-label="Close">
+            ×
+        </button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+</body>
+</html>
