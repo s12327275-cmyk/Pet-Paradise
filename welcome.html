@@ -10,81 +10,127 @@
 
     <title>Welcome | Pet Paradise</title>
 
-    <link rel="stylesheet" href="CSS/style.css">
-
-    <noscript>
-        <meta http-equiv="refresh"
-              content="2; url=HTML/index.html">
-    </noscript>
+    <link rel="stylesheet" href="CSS/entrance.css?v=1">
 
 </head>
 
-<body data-page="welcome">
+<body class="entrance-page">
 
-    <main class="welcome-screen">
+    <!-- Shop Background -->
 
-        <!-- Decorative Paws -->
+    <div class="entrance-background"></div>
 
-        <span class="welcome-paw paw-left"
-              aria-hidden="true">🐾</span>
-
-        <span class="welcome-paw paw-right"
-              aria-hidden="true">🐾</span>
+    <div class="entrance-overlay"></div>
 
 
-        <!-- Welcome Content -->
+    <!-- Brand -->
 
-        <div class="welcome-content">
+    <header class="entrance-header">
 
-            <div class="welcome-logo">
-                🐾
-            </div>
+        <a href="welcome.html" class="entrance-logo">
+            🐾 Pet <span>Paradise</span>
+        </a>
 
-            <small>WELCOME TO</small>
+        <span class="entrance-open">
+            <span class="open-dot"></span>
+            ALWAYS OPEN FOR LITTLE PAWS
+        </span>
+
+    </header>
+
+
+    <!-- Welcome Content -->
+
+    <main class="entrance-main">
+
+        <div class="entrance-content">
+
+            <span class="entrance-eyebrow">
+                THE DOOR IS ALWAYS OPEN
+            </span>
 
             <h1>
-                Pet <em>Paradise</em>
+                Welcome to<br>
+                your little<br>
+                <em>paradise.</em>
             </h1>
 
-            <p class="welcome-tagline">
-                Little Paws. Big Love.
+            <p class="entrance-description">
+                A place for little paws, big hearts,
+                and beautiful beginnings.
             </p>
 
+            <div class="entrance-line">
+                <span></span>
+                ♡
+                <span></span>
+            </div>
 
-            <!-- Loading Bar -->
 
-            <div class="welcome-progress"
-                 aria-hidden="true">
+            <!-- Entry Options -->
 
-                <div class="welcome-progress-fill"></div>
+            <div class="entrance-actions">
+
+                <a href="HTML/login.html"
+                   class="entrance-btn entrance-signin">
+
+                    <span>Sign In &amp; Enter</span>
+
+                    <span>→</span>
+
+                </a>
+
+                <a href="HTML/index.html"
+                   class="entrance-btn entrance-guest">
+
+                    <span>Explore as a Guest</span>
+
+                    <span>→</span>
+
+                </a>
 
             </div>
 
-            <p class="welcome-loading">
-                LOADING YOUR LITTLE PARADISE
+            <p class="entrance-register">
+
+                New here?
+
+                <a href="HTML/register.html">
+                    Create an account
+                </a>
+
             </p>
-
-            <a href="HTML/index.html"
-               class="welcome-skip">
-                Enter Paradise →
-            </a>
-
-        </div>
-
-
-        <!-- Designers -->
-
-        <div class="welcome-credit">
-
-            <span>Made with love ♡</span>
-
-            <p>Shaimaa Ghanim &amp; Bana Sarhan</p>
 
         </div>
 
     </main>
 
-    <script src="JavaScript/main.js" defer></script>
+
+    <!-- Decorative Shop Label -->
+
+    <div class="entrance-shop-label">
+
+        <span>WELCOME INSIDE</span>
+
+        <p>Little paws. Big love.</p>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="entrance-footer">
+
+        <span>© 2026 Pet Paradise</span>
+
+        <span>
+            Made with love ♡
+            Shaimaa Ghanim &amp; Bana Sarhan
+        </span>
+
+    </footer>
+
+    <script src="JavaScript/entrance.js?v=1" defer></script>
 
 </body>
 

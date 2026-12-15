@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Management Studio | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/admin.css?v=2">
+
+</head>
+
+<body class="admin-page">
+
+    <!-- LOADING SCREEN -->
+
+    <div id="adminLoading" role="status">
+        Checking admin permissions...
+    </div>
+
+
+    <div id="adminApp" class="admin-layout" hidden>
+
+
+        <!-- =========================
+             ADMIN SIDEBAR
+        ========================== -->
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+
+                <div class="brand-icon">🐾</div>
+
+                <h2>Pet Paradise</h2>
+
+                <p>MANAGEMENT STUDIO</p>
+
+            </div>
+
+            <div class="sidebar-label">
+                WORKSPACE
+            </div>
+
+            <nav class="admin-nav">
+
+                <button type="button"
+                        data-section="dashboard"
+                        class="active">
+
+                    <span class="nav-icon">▦</span>
+
+                    Overview
+
+                </button>
+
+                <button type="button"
+                        data-section="pets">
+
+                    <span class="nav-icon">🐾</span>
+
+                    Pets
+
+                </button>
+
+                <button type="button"
+                        data-section="products">
+
+                    <span class="nav-icon">📦</span>
+
+                    Products
+
+                </button>
+
+                <button type="button"
+                        data-section="users">
+
+                    <span class="nav-icon">♙</span>
+
+                    Customers
+
+                </button>
+
+                <button type="button"
+                        data-section="orders">
+
+                    <span class="nav-icon">🛍</span>
+
+                    Orders
+
+                </button>
+
+                <button type="button"
+                        data-section="adoptions">
+
+                    <span class="nav-icon">♡</span>
+
+                    Adoptions
+
+                </button>
+
+                <button type="button"
+                        data-section="messages">
+
+                    <span class="nav-icon">✉</span>
+
+                    Messages
+
+                </button>
+
+            </nav>
+
+
+            <!-- ADMIN ACCOUNT -->
+
+            <div class="admin-sidebar-bottom">
+
+                <div class="sidebar-account">
+
+                    <div class="sidebar-avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>Administrator</strong>
+
+                        <small>Store Manager</small>
+
+                    </div>
+
+                </div>
+
+                <button id="adminLogout" type="button">
+
+                    <span>↪</span>
+
+                    Sign Out
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN WORKSPACE
+        ========================== -->
+
+        <main class="admin-main">
+
+
+            <!-- TOP BAR -->
+
+            <div class="admin-topbar">
+
+                <div class="admin-breadcrumb">
+
+                    Management Studio
+
+                    <span>/</span>
+
+                    Workspace
+
+                </div>
+
+                <a href="index.html"
+                   class="website-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View Website ↗
+
+                </a>
+
+            </div>
+
+
+            <!-- WELCOME BANNER -->
+
+            <header class="admin-header">
+
+                <div class="welcome-text">
+
+                    <span class="admin-eyebrow">
+
+                        YOUR MANAGEMENT SPACE
+
+                    </span>
+
+                    <h1 id="adminTitle">
+
+                        Dashboard Overview
+
+                    </h1>
+
+                    <p id="adminWelcome">
+
+                        Welcome back, Admin!
+
+                    </p>
+
+                    <p class="welcome-description">
+
+                        Everything in your little paradise,
+                        in one place.
+
+                    </p>
+
+                </div>
+
+                <div class="welcome-decoration"
+                     aria-hidden="true">
+
+                    <span>🐾</span>
+
+                    <span>🐾</span>
+
+                    <span>🐾</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- TOOLBAR -->
+
+            <div class="admin-toolbar">
+
+                <input type="search"
+                       id="adminSearch"
+                       placeholder="Search records..."
+                       aria-label="Search records"
+                       hidden>
+
+                <button id="adminAdd"
+                        type="button"
+                        hidden>
+
+                    + Add New
+
+                </button>
+
+                <button id="adminRefresh"
+                        type="button">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <p id="adminResult" role="status"></p>
+
+
+            <!-- DYNAMIC CONTENT -->
+
+            <section id="adminContent"></section>
+
+
+            <!-- ADMIN FOOTER -->
+
+            <footer class="admin-footer">
+
+                <p>© Pet Paradise Management Studio</p>
+
+                <p>Designed by Shaimaa Ghanim &amp; Bana Sarhan</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================
+         MANAGEMENT DIALOG
+    ========================== -->
+
+    <dialog id="adminDialog">
+
+        <div class="admin-dialog-header">
+
+            <h2 id="adminDialogTitle">
+
+                Details
+
+            </h2>
+
+            <button id="adminClose"
+                    type="button"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="adminDialogBody"></div>
+
+    </dialog>
+
+
+    <script src="../JavaScript/admin.js?v=2" defer></script>
+
+</body>
+
+</html>

@@ -4631,12 +4631,51 @@ document.addEventListener("DOMContentLoaded", function () {
                 loginForm.reset();
 
                 loginSubmit.textContent = "Welcome Back! 🐾";
+setTimeout(async function () {
 
-                setTimeout(function () {
+    try {
 
-                    window.location.href = "index.html";
+        const response = await fetch(
+            "../Backend/auth/check_session.php",
+            {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+            }
+        );
 
-                }, 1500);
+        const session = await response.json();
+
+        if (
+            !response.ok ||
+            !session.success ||
+            !session.logged_in
+        ) {
+            throw new Error("Session verification failed.");
+        }
+
+        if (session.user?.role === "admin") {
+
+            window.location.replace("admin.html");
+
+        } else {
+
+            window.location.replace("index.html");
+
+        }
+
+    } catch (error) {
+
+        showLoginMessage(
+            "Unable to verify your account. Please try again.",
+            "error"
+        );
+
+        console.error(error);
+
+    }
+
+}, 1500);
 
             } else {
 
@@ -5136,5 +5175,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     loadProfile();
+
+});
+/* ==========================================
+   PET PARADISE - ADMIN ACCESS BUTTON
+========================================== */
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    if (document.body.dataset.page !== "profile") return;
+
+    const adminAccess = document.getElementById("adminAccess");
+
+    if (!adminAccess) return;
+
+    adminAccess.hidden = true;
+
+    try {
+
+        const response = await fetch(
+
+            "../Backend/users/profile.php",
+
+            {
+
+                credentials: "same-origin",
+
+                cache: "no-store",
+
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        if (
+
+            data.success === true &&
+
+            data.user?.role === "admin"
+
+        ) {
+
+            adminAccess.hidden = false;
+        }
+
+    } catch (error) {
+
+        console.error("Admin access:", error);
+    }
 
 });
