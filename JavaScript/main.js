@@ -270,30 +270,40 @@ document.addEventListener("DOMContentLoaded", async function () {
     /* =====================================
        6. Popup Window
     ===================================== */
+function escapeHTML(value) {
 
-    function openModal(content) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-        if (!modal || !modalBody) return;
+}
 
-        modalBody.innerHTML = "";
+function openModal(content) {
 
-        if (typeof content === "string") {
+    if (!modal || !modalBody) return;
 
-            modalBody.innerHTML = content;
+    modalBody.replaceChildren();
 
-        } else {
+    if (typeof content === "string") {
 
-            modalBody.appendChild(content);
+        modalBody.innerHTML = content;
 
-        }
+    } else {
 
-        if (!modal.open) {
-
-            modal.showModal();
-
-        }
+        modalBody.appendChild(content);
 
     }
+
+    if (!modal.open) {
+
+        modal.showModal();
+
+    }
+
+}
 
 
     if (closeButton && modal) {
@@ -716,26 +726,42 @@ document.addEventListener("DOMContentLoaded", async function () {
                 card.querySelector(".pet-description")?.textContent || "";
 
 
-            openModal(`
+          const popup = document.createElement("div");
+popup.className = "pet-popup";
 
-                <div class="pet-popup">
+const petImage = document.createElement("img");
 
-                    <img src="${image}" alt="${name}">
+if (
+    /^\.\.\/Images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|gif)$/i.test(image)
+) {
+    petImage.src = image;
+}
 
-                    <h2>${name}</h2>
+petImage.alt = name;
 
-                    <p>${age}</p>
+const petName = document.createElement("h2");
+petName.textContent = name;
 
-                    <p>${description}</p>
+const petAge = document.createElement("p");
+petAge.textContent = age;
 
-                    <a href="care.html" class="btn">
-                        Learn About Pet Care
-                    </a>
+const petDescription = document.createElement("p");
+petDescription.textContent = description;
 
-                </div>
+const careLink = document.createElement("a");
+careLink.href = "care.html";
+careLink.className = "btn";
+careLink.textContent = "Learn About Pet Care";
 
-            `);
+popup.append(
+    petImage,
+    petName,
+    petAge,
+    petDescription,
+    careLink
+);
 
+openModal(popup);
         });
 
     });

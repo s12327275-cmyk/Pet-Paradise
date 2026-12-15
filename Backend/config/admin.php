@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+/* ==========================================
+   PET PARADISE - ADMIN PROTECTION
+========================================== */
+
 require_once __DIR__ . '/api.php';
-
 require_once __DIR__ . '/database.php';
-
 
 function requireAdmin(): int
 {
@@ -13,14 +15,12 @@ function requireAdmin(): int
 
     $userId = requireLogin();
 
-    $statement = $pdo->prepare(
-
-        "SELECT id, role
-         FROM users
-         WHERE id = ?
-         LIMIT 1"
-
-    );
+    $statement = $pdo->prepare("
+        SELECT id, role
+        FROM users
+        WHERE id = ?
+        LIMIT 1
+    ");
 
     $statement->execute([$userId]);
 
