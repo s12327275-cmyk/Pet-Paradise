@@ -1,4 +1,3 @@
-@'
 # 🐾 Pet Paradise
 
 ### Your Pet's Happiness Starts Here!
