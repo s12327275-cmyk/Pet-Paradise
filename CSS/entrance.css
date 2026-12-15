@@ -1,0 +1,377 @@
+/* ==========================================
+   PET PARADISE - SHOP ENTRANCE
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.entrance-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #604334;
+    color: #FFFDFC;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+
+/* SHOP BACKGROUND */
+
+.entrance-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("../Images/home/shop_interior.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform 1s ease;
+}
+
+.entrance-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(40, 25, 18, 0.92) 0%,
+        rgba(40, 25, 18, 0.76) 30%,
+        rgba(40, 25, 18, 0.25) 65%,
+        rgba(40, 25, 18, 0.05) 100%
+    );
+}
+
+
+/* HEADER */
+
+.entrance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 6%;
+    gap: 20px;
+}
+
+.entrance-logo {
+    color: #FFFDFC;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.entrance-logo span {
+    color: #E4B8AA;
+}
+
+.entrance-open {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFDFC;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.open-dot {
+    width: 8px;
+    height: 8px;
+    background: #B8C5A5;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #B8C5A5;
+}
+
+
+/* MAIN CONTENT */
+
+.entrance-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 35px 8%;
+}
+
+.entrance-content {
+    max-width: 560px;
+    width: 100%;
+    animation: entranceAppear 1s ease both;
+    transition: opacity 0.5s ease,
+                transform 0.7s ease;
+}
+
+.entrance-eyebrow {
+    display: inline-block;
+    color: #EAD6C9;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.entrance-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(52px, 6.5vw, 100px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+}
+
+.entrance-content h1 em {
+    color: #E4B8AA;
+    font-weight: 400;
+}
+
+.entrance-description {
+    color: #F0DFD4;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 390px;
+}
+
+
+/* HEART DIVIDER */
+
+.entrance-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #E4B8AA;
+    margin: 24px 0;
+    max-width: 370px;
+}
+
+.entrance-line span {
+    height: 1px;
+    flex: 1;
+    background: rgba(234, 214, 201, 0.4);
+}
+
+
+/* BUTTONS */
+
+.entrance-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 370px;
+}
+
+.entrance-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 25px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.entrance-btn span:last-child {
+    font-size: 22px;
+}
+
+.entrance-signin {
+    background: #A87566;
+    color: #FFFDFC;
+    border: 1px solid #A87566;
+}
+
+.entrance-signin:hover {
+    background: #926253;
+    transform: translateX(5px);
+}
+
+.entrance-guest {
+    background: rgba(255, 253, 252, 0.08);
+    border: 1px solid #EAD6C9;
+    color: #FFFDFC;
+    backdrop-filter: blur(6px);
+}
+
+.entrance-guest:hover {
+    background: rgba(234, 214, 201, 0.2);
+    transform: translateX(5px);
+}
+
+.entrance-register {
+    font-size: 13px;
+    color: #EAD6C9;
+    margin-top: 23px;
+}
+
+.entrance-register a {
+    color: #FFFDFC;
+    text-underline-offset: 4px;
+    font-weight: 600;
+}
+
+.entrance-page a:focus-visible {
+    outline: 3px solid #EAD6C9;
+    outline-offset: 5px;
+}
+
+
+/* SHOP LABEL */
+
+.entrance-shop-label {
+    position: absolute;
+    right: 6%;
+    bottom: 100px;
+    text-align: right;
+    text-shadow: 0 2px 12px #382319;
+}
+
+.entrance-shop-label span {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.entrance-shop-label p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+
+/* FOOTER */
+
+.entrance-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px 6%;
+    color: #FFFDFC;
+    font-size: 11px;
+    background: rgba(40, 25, 18, 0.25);
+    border-top: 1px solid rgba(234, 214, 201, 0.2);
+}
+
+
+/* ANIMATION */
+
+@keyframes entranceAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.entrance-page.entering .entrance-background {
+    transform: scale(1.15);
+}
+
+.entrance-page.entering .entrance-content {
+    animation: none;
+    opacity: 0;
+    transform: translateY(-15px);
+}
+
+.entrance-page.entering .entrance-overlay {
+    background: rgba(40, 25, 18, 0.65);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .entrance-header {
+        padding: 22px 6%;
+    }
+
+    .entrance-logo {
+        font-size: 23px;
+    }
+
+    .entrance-open {
+        display: none;
+    }
+
+    .entrance-background {
+        background-position: center;
+    }
+
+    .entrance-overlay {
+        background: linear-gradient(
+            to bottom,
+            rgba(40, 25, 18, 0.55),
+            rgba(40, 25, 18, 0.85)
+        );
+    }
+
+    .entrance-main {
+        justify-content: center;
+        padding: 40px 6%;
+    }
+
+    .entrance-content {
+        text-align: center;
+    }
+
+    .entrance-content h1 {
+        font-size: clamp(48px, 12vw, 75px);
+        letter-spacing: -2px;
+    }
+
+    .entrance-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .entrance-description,
+    .entrance-line,
+    .entrance-actions {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .entrance-shop-label {
+        display: none;
+    }
+
+    .entrance-footer {
+        flex-direction: column;
+        text-align: center;
+        line-height: 1.8;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

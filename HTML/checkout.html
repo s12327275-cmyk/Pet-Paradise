@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css?v=11">
+    <link rel="stylesheet" href="../CSS/orders.css?v=1">
+</head>
+
+<body data-page="checkout">
+
+    <header>
+        <a href="index.html" class="logo">
+            🐾 Pet Paradise
+        </a>
+
+        <button id="menu" aria-label="Open menu">☰</button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+            <a href="login.html"
+               id="accountButton"
+               class="account-button"
+               aria-label="My Account">👤</a>
+
+            <button id="favorites"
+                    aria-label="Favorites">♡</button>
+
+            <button id="cart" aria-label="Cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme"
+                    aria-label="Change theme">🌙</button>
+        </div>
+    </header>
+
+    <main class="purchase-page">
+
+        <div class="purchase-heading">
+
+            <a href="shop.html" class="purchase-back">
+                ← Continue Shopping
+            </a>
+
+            <span class="purchase-eyebrow">
+                YOUR LITTLE PARADISE
+            </span>
+
+            <h1>Complete Your Order</h1>
+
+            <p>One little step closer to happiness.</p>
+
+        </div>
+
+        <p id="checkoutLoading" role="status">
+            Loading your shopping cart...
+        </p>
+
+        <div id="checkoutContent"
+             class="checkout-grid" hidden>
+
+            <section class="purchase-card">
+
+                <h2>Delivery Information</h2>
+
+                <form id="checkoutForm" method="POST">
+
+                    <div class="purchase-field">
+                        <label for="checkoutName">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="checkoutName"
+                               name="full_name"
+                               autocomplete="name"
+                               minlength="2"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="purchase-field">
+                        <label for="checkoutEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="checkoutEmail"
+                               name="email"
+                               autocomplete="email"
+                               maxlength="255"
+                               required>
+                    </div>
+
+                    <div class="purchase-field">
+                        <label for="checkoutPhone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="checkoutPhone"
+                               name="phone"
+                               autocomplete="tel"
+                               maxlength="20"
+                               required>
+                    </div>
+
+                    <div class="purchase-field">
+                        <label for="checkoutCity">
+                            City
+                        </label>
+
+                        <input type="text"
+                               id="checkoutCity"
+                               name="city"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="purchase-field">
+                        <label for="checkoutAddress">
+                            Delivery Address
+                        </label>
+
+                        <textarea id="checkoutAddress"
+                                  name="address"
+                                  rows="3"
+                                  minlength="5"
+                                  maxlength="1000"
+                                  required></textarea>
+                    </div>
+
+                    <div class="purchase-field">
+                        <label for="checkoutNotes">
+                            Order Notes (Optional)
+                        </label>
+
+                        <textarea id="checkoutNotes"
+                                  name="notes"
+                                  rows="3"
+                                  maxlength="1000"></textarea>
+                    </div>
+
+                    <h2>Payment Method</h2>
+
+                    <div class="purchase-payment">
+
+                        <strong>💵 Cash on Delivery</strong>
+
+                        <p>
+                            Pay when your order arrives.
+                        </p>
+
+                    </div>
+
+                    <p class="purchase-disclaimer">
+                        Educational demonstration.
+                        No real payment or delivery will occur.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <aside class="purchase-card checkout-summary">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkoutItems"></div>
+
+                <div class="purchase-total">
+                    <span>Total</span>
+                    <strong id="checkoutTotal">$0.00</strong>
+                </div>
+
+                <button type="submit"
+                        form="checkoutForm"
+                        id="placeOrderButton"
+                        class="purchase-btn">
+                    Place Order 🐾
+                </button>
+
+                <p id="checkoutResult"
+                   class="purchase-result"
+                   role="status"></p>
+
+            </aside>
+
+        </div>
+
+        <section id="checkoutSuccess"
+                 class="purchase-card purchase-success"
+                 hidden>
+
+            <div class="purchase-success-icon">✓</div>
+
+            <h2>Thank You for Your Order!</h2>
+
+            <p id="orderSuccessMessage"></p>
+
+            <a href="orders.html" class="purchase-btn">
+                View My Orders →
+            </a>
+
+            <a href="shop.html" class="purchase-back">
+                Continue Shopping
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="new-footer">
+        <div class="footer-bottom">
+            <p>© 2026 Pet Paradise. All Rights Reserved.</p>
+            <p>Designed by Shaimaa Ghanim &amp; Bana Sarhan</p>
+        </div>
+    </footer>
+
+    <button id="top" aria-label="Back to top">↑</button>
+
+    <dialog id="modal">
+        <button id="close" aria-label="Close">×</button>
+        <div id="modalbody"></div>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+    <script src="../JavaScript/shopping.js?v=1" defer></script>
+    <script src="../JavaScript/shopping-ui.js?v=3" defer></script>
+    <script src="../JavaScript/main.js?v=10" defer></script>
+    <script src="../JavaScript/checkout.js?v=1" defer></script>
+
+</body>
+</html>

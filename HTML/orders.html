@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css?v=11">
+    <link rel="stylesheet" href="../CSS/orders.css?v=1">
+</head>
+
+<body data-page="orders">
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet Paradise
+        </a>
+
+        <button id="menu" aria-label="Open menu">☰</button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Pet Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <a href="profile.html"
+               id="accountButton"
+               class="account-button"
+               aria-label="My Account">👤</a>
+
+            <button id="favorites"
+                    aria-label="Favorites">♡</button>
+
+            <button id="cart" aria-label="Cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme"
+                    aria-label="Change theme">🌙</button>
+
+        </div>
+
+    </header>
+
+    <main class="purchase-page">
+
+        <div class="purchase-heading">
+
+            <a href="profile.html" class="purchase-back">
+                ← Back to My Account
+            </a>
+
+            <span class="purchase-eyebrow">
+                YOUR SHOPPING JOURNEY
+            </span>
+
+            <h1>My Orders</h1>
+
+            <p>Little things for happy paws.</p>
+
+        </div>
+
+        <p id="ordersLoading" role="status">
+            Loading your orders...
+        </p>
+
+        <div id="ordersList" class="orders-grid"></div>
+
+        <section id="ordersEmpty"
+                 class="purchase-card purchase-success"
+                 hidden>
+
+            <div class="purchase-success-icon">🛍</div>
+
+            <h2>No Orders Yet</h2>
+
+            <p>Your little shopping journey starts here.</p>
+
+            <a href="shop.html" class="purchase-btn">
+                Explore Our Shop →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="new-footer">
+
+        <div class="footer-bottom">
+            <p>© 2026 Pet Paradise. All Rights Reserved.</p>
+            <p>Designed by Shaimaa Ghanim &amp; Bana Sarhan</p>
+        </div>
+
+    </footer>
+
+    <button id="top" aria-label="Back to top">↑</button>
+
+    <dialog id="modal">
+
+        <button id="close" aria-label="Close">×</button>
+
+        <div id="modalbody"></div>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+    <script src="../JavaScript/shopping.js?v=1" defer></script>
+    <script src="../JavaScript/shopping-ui.js?v=3" defer></script>
+    <script src="../JavaScript/main.js?v=10" defer></script>
+    <script src="../JavaScript/orders.js?v=1" defer></script>
+
+</body>
+
+</html>

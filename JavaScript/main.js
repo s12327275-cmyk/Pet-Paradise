@@ -4,9 +4,25 @@
    Created by:
    Shaimaa Ghanim & Bana Sarhan
 ========================================= */
+let catalogReady = null;
 
-document.addEventListener("DOMContentLoaded", function () {
+function prepareCatalog() {
 
+    if (!catalogReady) {
+
+        catalogReady = window.PetParadiseCatalog
+            ? window.PetParadiseCatalog.render()
+            : Promise.resolve();
+
+    }
+
+    return catalogReady;
+
+}
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    await prepareCatalog();
     // HTML Elements
 
     const menu = document.getElementById("menu");
@@ -4662,25 +4678,36 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ==========================================
    PET PARADISE - GLOBAL ACCOUNT BUTTON
 ========================================== */
+/* ==========================================
+   PET PARADISE - GLOBAL ACCOUNT BUTTON
+========================================== */
 
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", function () {
 
     const tools = document.querySelector("header .tools");
 
-    if (!tools || document.getElementById("accountButton")) {
-        return;
+    if (!tools) return;
+
+    let accountButton = document.getElementById("accountButton");
+
+    /* Create account button if missing */
+
+    if (!accountButton) {
+
+        accountButton = document.createElement("a");
+
+        accountButton.id = "accountButton";
+
+        tools.prepend(accountButton);
     }
 
-    const accountButton = document.createElement("a");
+    accountButton.classList.add("account-button");
 
-    accountButton.id = "accountButton";
-    accountButton.className = "account-button";
-    accountButton.href = "login.html";
-    accountButton.title = "Sign In";
-    accountButton.setAttribute("aria-label", "Sign In");
+    /* Guest account icon */
 
-    accountButton.innerHTML = `
-        <svg viewBox="0 0 24 24"
+    const guestIcon = `
+        <svg width="20" height="20"
+             viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
              stroke-width="1.8"
@@ -4693,47 +4720,85 @@ document.addEventListener("DOMContentLoaded", async function () {
         </svg>
     `;
 
-    tools.prepend(accountButton);
+    /* Check user session */
 
-    try {
+    async function updateAccountButton() {
 
-        const response = await fetch(
-            "../Backend/auth/check_session.php",
-            {
-                credentials: "same-origin",
-                cache: "no-store"
-            }
-        );
+        accountButton.href = "login.html";
+        accountButton.title = "Sign In";
 
-        const result = await response.json();
+        accountButton.setAttribute("aria-label", "Sign In");
 
-        if (
-            response.ok &&
-            result.logged_in &&
-            result.user
-        ) {
+        accountButton.classList.remove("logged-in");
 
-            accountButton.href = "profile.html";
+        accountButton.innerHTML = guestIcon;
 
-            accountButton.textContent =
-                result.user.full_name.charAt(0).toUpperCase();
+        try {
 
-            accountButton.title = result.user.full_name;
+            const response = await fetch(
+                "../Backend/auth/check_session.php",
+                {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store",
 
-            accountButton.setAttribute(
-                "aria-label",
-                "My Account"
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
             );
 
-            accountButton.classList.add("logged-in");
+            const result = await response.json();
+
+            if (
+                response.ok &&
+                result.logged_in === true &&
+                result.user
+            ) {
+
+                const fullName =
+                    String(result.user.full_name || "").trim();
+
+                accountButton.href = "profile.html";
+
+                accountButton.textContent =
+                    fullName.charAt(0).toUpperCase() || "U";
+
+                accountButton.title = fullName || "My Account";
+
+                accountButton.setAttribute(
+                    "aria-label",
+                    "My Account"
+                );
+
+                accountButton.classList.add("logged-in");
+            }
+
+        } catch (error) {
+
+            console.error("Account check failed:", error);
         }
-
-    } catch (error) {
-
-        console.error("Account check failed:", error);
     }
 
+    /* Update account on page load */
+
+    updateAccountButton();
+
+    /* Update when returning to a cached page */
+
+    window.addEventListener("pageshow", function (event) {
+
+        if (event.persisted) {
+
+            updateAccountButton();
+        }
+    });
+
 });
+
+/* ==========================================
+   END OF GLOBAL ACCOUNT BUTTON
+========================================== */
 /* ==========================================
    PET PARADISE - USER PROFILE
 ========================================== */
