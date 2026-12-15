@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | Pet Paradise</title>
+
+    <link rel="stylesheet" href="../CSS/style.css?v=4">
+
+    <script src="../JavaScript/main.js?v=4" defer></script>
+
+</head>
+
+<body data-page="profile">
+
+    <!-- HEADER START -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            🐾 Pet Paradise
+        </a>
+
+        <button id="menu" aria-label="Open menu">☰</button>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets</a>
+            <a href="shop.html">Shop</a>
+            <a href="care.html">Care</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="tools">
+
+            <button id="favorites"
+                    aria-label="Favorites">♡</button>
+
+            <button id="cart" aria-label="Cart">
+                🛒 <span id="count">0</span>
+            </button>
+
+            <button id="theme"
+                    aria-label="Change theme">☾</button>
+
+        </div>
+
+    </header>
+
+    <!-- HEADER END -->
+
+    <main class="profile-page">
+
+        <p id="profileLoading" role="status">
+            Loading your account...
+        </p>
+
+        <div class="profile-container"
+             id="profileContent" hidden>
+
+            <!-- PROFILE HERO -->
+
+            <section class="profile-hero">
+
+                <div class="profile-avatar"
+                     id="profileAvatar">U</div>
+
+                <h1 id="profileWelcome">Welcome!</h1>
+
+                <p>Your little paradise starts here.</p>
+
+                <span class="profile-role"
+                      id="profileRole">Customer</span>
+
+            </section>
+
+            <div class="profile-grid">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="profile-card">
+
+                    <h2>Personal Information</h2>
+
+                    <p>Manage your personal account details.</p>
+
+                    <form id="profileForm">
+
+                        <div class="profile-field">
+
+                            <label for="profileName">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   id="profileName"
+                                   name="full_name"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="profileEmail">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="profileEmail"
+                                   name="email"
+                                   maxlength="255"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="profilePhone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="profilePhone"
+                                   name="phone"
+                                   maxlength="20">
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="profileCurrentPassword">
+                                Current Password
+                            </label>
+
+                            <input type="password"
+                                   id="profileCurrentPassword"
+                                   name="current_password"
+                                   autocomplete="current-password"
+                                   placeholder="Required to change email">
+
+                        </div>
+
+                        <div id="profileResult"
+                             class="profile-result"
+                             role="status"></div>
+
+                        <button type="submit"
+                                class="profile-btn">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- ACCOUNT SECURITY -->
+
+                <section class="profile-card">
+
+                    <h2>Account Security</h2>
+
+                    <p>Keep your account safe and secure.</p>
+
+                    <form id="passwordForm">
+
+                        <div class="profile-field">
+
+                            <label for="currentPassword">
+                                Current Password
+                            </label>
+
+                            <input type="password"
+                                   id="currentPassword"
+                                   name="current_password"
+                                   autocomplete="current-password"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="newPassword">
+                                New Password
+                            </label>
+
+                            <input type="password"
+                                   id="newPassword"
+                                   name="new_password"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   maxlength="64"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-field">
+
+                            <label for="confirmNewPassword">
+                                Confirm New Password
+                            </label>
+
+                            <input type="password"
+                                   id="confirmNewPassword"
+                                   name="confirm_password"
+                                   autocomplete="new-password"
+                                   required>
+
+                        </div>
+
+                        <div id="passwordResult"
+                             class="profile-result"
+                             role="status"></div>
+
+                        <button type="submit"
+                                class="profile-btn">
+                            Change Password
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- LOGOUT -->
+
+            <section class="profile-logout">
+
+                <h2>Sign Out</h2>
+
+                <p>See you again soon at Pet Paradise!</p>
+
+                <button id="logoutButton"
+                        type="button"
+                        class="logout-btn">
+                    Sign Out
+                </button>
+
+                <div id="logoutResult"
+                     class="profile-result"
+                     role="status"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="new-footer">
+
+        <div class="footer-bottom">
+
+            <p>© Pet Paradise. All Rights Reserved.</p>
+
+            <p>Designed by Shaimaa Ghanim &amp; Bana Sarhan</p>
+
+        </div>
+
+    </footer>
+
+    <button id="top" aria-label="Back to top">↑</button>
+
+    <dialog id="modal">
+        <button id="close" aria-label="Close">×</button>
+        <div id="modalbody"></div>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+</body>
+
+</html>

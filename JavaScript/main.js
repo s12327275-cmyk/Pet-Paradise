@@ -4659,3 +4659,417 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ==========================================
    END OF LOGIN JAVASCRIPT
 ========================================== */
+/* ==========================================
+   PET PARADISE - GLOBAL ACCOUNT BUTTON
+========================================== */
+
+document.addEventListener("DOMContentLoaded", async function () {
+
+    const tools = document.querySelector("header .tools");
+
+    if (!tools || document.getElementById("accountButton")) {
+        return;
+    }
+
+    const accountButton = document.createElement("a");
+
+    accountButton.id = "accountButton";
+    accountButton.className = "account-button";
+    accountButton.href = "login.html";
+    accountButton.title = "Sign In";
+    accountButton.setAttribute("aria-label", "Sign In");
+
+    accountButton.innerHTML = `
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+            <circle cx="12" cy="8" r="4"></circle>
+
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+
+        </svg>
+    `;
+
+    tools.prepend(accountButton);
+
+    try {
+
+        const response = await fetch(
+            "../Backend/auth/check_session.php",
+            {
+                credentials: "same-origin",
+                cache: "no-store"
+            }
+        );
+
+        const result = await response.json();
+
+        if (
+            response.ok &&
+            result.logged_in &&
+            result.user
+        ) {
+
+            accountButton.href = "profile.html";
+
+            accountButton.textContent =
+                result.user.full_name.charAt(0).toUpperCase();
+
+            accountButton.title = result.user.full_name;
+
+            accountButton.setAttribute(
+                "aria-label",
+                "My Account"
+            );
+
+            accountButton.classList.add("logged-in");
+        }
+
+    } catch (error) {
+
+        console.error("Account check failed:", error);
+    }
+
+});
+/* ==========================================
+   PET PARADISE - USER PROFILE
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (document.body.dataset.page !== "profile") {
+        return;
+    }
+
+    const profileContent =
+        document.getElementById("profileContent");
+
+    const profileLoading =
+        document.getElementById("profileLoading");
+
+    const profileForm =
+        document.getElementById("profileForm");
+
+    const passwordForm =
+        document.getElementById("passwordForm");
+
+    const logoutButton =
+        document.getElementById("logoutButton");
+
+    const profileResult =
+        document.getElementById("profileResult");
+
+    const passwordResult =
+        document.getElementById("passwordResult");
+
+    const logoutResult =
+        document.getElementById("logoutResult");
+
+    /* ======================================
+       DISPLAY MESSAGES
+    ====================================== */
+
+    function showMessage(element, message, success) {
+
+        element.textContent = message;
+
+        element.className =
+            "profile-result " +
+            (success ? "success" : "error");
+    }
+
+    /* ======================================
+       API REQUEST
+    ====================================== */
+
+    async function apiRequest(path, options = {}) {
+
+        const response = await fetch(
+            "../Backend/" + path,
+            {
+                credentials: "same-origin",
+                cache: "no-store",
+                ...options
+            }
+        );
+
+        const result = await response.json();
+
+        return {
+            response,
+            result
+        };
+    }
+
+    /* ======================================
+       LOAD USER PROFILE
+    ====================================== */
+
+    async function loadProfile() {
+
+        try {
+
+            const { response, result } =
+                await apiRequest("users/profile.php");
+
+            if (response.status === 401) {
+
+                window.location.replace("login.html");
+
+                return;
+            }
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(result.message);
+            }
+
+            const user = result.user;
+
+            document.getElementById("profileName").value =
+                user.full_name;
+
+            document.getElementById("profileEmail").value =
+                user.email;
+
+            document.getElementById("profilePhone").value =
+                user.phone || "";
+
+            document.getElementById("profileAvatar").textContent =
+                user.full_name.charAt(0).toUpperCase();
+
+            document.getElementById("profileWelcome").textContent =
+                "Welcome, " + user.full_name + "!";
+
+            document.getElementById("profileRole").textContent =
+                user.role === "admin"
+                    ? "Administrator"
+                    : "Customer Account";
+
+            const accountButton =
+                document.getElementById("accountButton");
+
+            if (accountButton) {
+
+                accountButton.textContent =
+                    user.full_name.charAt(0).toUpperCase();
+
+                accountButton.title = user.full_name;
+                accountButton.href = "profile.html";
+
+                accountButton.classList.add("logged-in");
+            }
+
+            profileLoading.hidden = true;
+            profileContent.hidden = false;
+
+        } catch (error) {
+
+            profileLoading.textContent =
+                "Unable to load your account. Please refresh.";
+        }
+    }
+
+    /* ======================================
+       UPDATE PROFILE
+    ====================================== */
+
+    profileForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button =
+            profileForm.querySelector("button[type='submit']");
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+
+            const { response, result } =
+                await apiRequest("users/update_profile.php", {
+                    method: "POST",
+                    body: new FormData(profileForm)
+                });
+
+            if (response.status === 401) {
+
+                window.location.replace("login.html");
+
+                return;
+            }
+
+            showMessage(
+                profileResult,
+                result.message,
+                response.ok && result.success
+            );
+
+            if (response.ok && result.success) {
+
+                document.getElementById(
+                    "profileCurrentPassword"
+                ).value = "";
+
+                await loadProfile();
+            }
+
+        } catch (error) {
+
+            showMessage(
+                profileResult,
+                "Unable to update your profile.",
+                false
+            );
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Save Changes";
+        }
+
+    });
+
+    /* ======================================
+       CHANGE PASSWORD
+    ====================================== */
+
+    passwordForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const newPassword =
+            document.getElementById("newPassword").value;
+
+        const confirmPassword =
+            document.getElementById("confirmNewPassword").value;
+
+        if (newPassword !== confirmPassword) {
+
+            showMessage(
+                passwordResult,
+                "Passwords do not match.",
+                false
+            );
+
+            return;
+        }
+
+        const button =
+            passwordForm.querySelector("button[type='submit']");
+
+        button.disabled = true;
+        button.textContent = "Updating...";
+
+        try {
+
+            const { response, result } =
+                await apiRequest("users/change_password.php", {
+                    method: "POST",
+                    body: new FormData(passwordForm)
+                });
+
+            showMessage(
+                passwordResult,
+                result.message,
+                response.ok && result.success
+            );
+
+            if (response.ok && result.success) {
+
+                passwordForm.reset();
+
+                if (result.login_required) {
+
+                    window.location.replace("login.html");
+                }
+            }
+
+        } catch (error) {
+
+            showMessage(
+                passwordResult,
+                "Unable to change your password.",
+                false
+            );
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Change Password";
+        }
+
+    });
+
+    /* ======================================
+       LOGOUT
+    ====================================== */
+
+    logoutButton.addEventListener("click", async function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to sign out?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Signing out...";
+
+        try {
+
+            const { response, result } =
+                await apiRequest("auth/logout.php", {
+                    method: "POST"
+                });
+
+            if (response.ok && result.success) {
+
+                window.location.replace("login.html");
+
+                return;
+            }
+
+            showMessage(
+                logoutResult,
+                result.message,
+                false
+            );
+
+        } catch (error) {
+
+            showMessage(
+                logoutResult,
+                "Unable to sign out. Please try again.",
+                false
+            );
+
+        } finally {
+
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Sign Out";
+        }
+
+    });
+
+    /* Refresh after browser back navigation */
+
+    window.addEventListener("pageshow", function (event) {
+
+        if (event.persisted) {
+
+            profileContent.hidden = true;
+
+            loadProfile();
+        }
+
+    });
+
+    loadProfile();
+
+});
