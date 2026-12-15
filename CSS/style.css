@@ -11415,5 +11415,202 @@ body.dark .purchase-result.error {
         transition: none;
     }
 }
+/* ==========================================
+   PET PARADISE - DATABASE ADOPTION CARDS
+========================================== */
+
+.database-adopt-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: 28px;
+
+    max-width: 1200px;
+
+    margin: 35px auto;
+}
+
+.database-adopt-card {
+
+    background: #FFFDFC;
+
+    border: 1px solid #EAD6C9;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    box-shadow: 0 8px 25px rgba(96, 67, 52, 0.08);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.database-adopt-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 15px 30px rgba(96, 67, 52, 0.14);
+}
+
+.database-adopt-card > img {
+
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+}
+
+.database-adopt-info {
+
+    padding: 24px;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.database-adopt-tag {
+
+    align-self: flex-start;
+
+    background: #EAD6C9;
+
+    color: #604334;
+
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+}
+
+.database-adopt-info h3 {
+
+    color: #604334;
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+}
+
+.database-adopt-info p {
+
+    color: #80675A;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.database-adopt-button {
+
+    width: 100%;
+
+    background: #A87566;
+
+    color: #FFFDFC;
+
+    border: none;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    font: inherit;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-top: auto;
+
+    transition: background 0.3s ease;
+}
+
+.database-adopt-button:hover {
+
+    background: #604334;
+}
+
+.database-adopt-button:focus-visible {
+
+    outline: 3px solid #C99587;
+
+    outline-offset: 3px;
+}
+
+
+/* DARK MODE */
+
+body.dark .database-adopt-card {
+
+    background: #302622;
+
+    border-color: #514038;
+}
+
+body.dark .database-adopt-info h3 {
+
+    color: #FAF5EF;
+}
+
+body.dark .database-adopt-info p {
+
+    color: #D6BFB2;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .database-adopt-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .database-adopt-card > img {
+
+        height: 230px;
+    }
+
+    .database-adopt-info {
+
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .database-adopt-card,
+    .database-adopt-button {
+
+        transition: none;
+    }
+
+    .database-adopt-card:hover {
+
+        transform: none;
+    }
+}
 
 
