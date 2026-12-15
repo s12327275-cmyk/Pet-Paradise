@@ -1,0 +1,31 @@
+# ==========================================
+# Pet Paradise - Git Ignore
+# ==========================================
+
+# Private database configuration
+/Backend/config/database.local.php
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Dependencies
+/node_modules/
+/vendor/
+
+desktop.ini
+# ==========================================
+# End of Git Ignore
+# ==========================================
