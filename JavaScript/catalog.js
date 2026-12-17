@@ -6,6 +6,10 @@
 
 window.PetParadiseCatalog = {
 
+    /* =====================================
+       1. API REQUEST
+    ===================================== */
+
     async request(endpoint) {
 
         const response = await fetch(
@@ -23,6 +27,7 @@ window.PetParadiseCatalog = {
         const data = await response.json();
 
         if (!response.ok || data.success !== true) {
+
             throw new Error(
                 data.message || "Unable to load data."
             );
@@ -30,6 +35,11 @@ window.PetParadiseCatalog = {
 
         return data;
     },
+
+
+    /* =====================================
+       2. GET PETS
+    ===================================== */
 
     async getPets() {
 
@@ -40,6 +50,11 @@ window.PetParadiseCatalog = {
         return data.pets;
     },
 
+
+    /* =====================================
+       3. GET PRODUCTS
+    ===================================== */
+
     async getProducts() {
 
         const data = await this.request(
@@ -49,6 +64,11 @@ window.PetParadiseCatalog = {
         return data.products;
     },
 
+
+    /* =====================================
+       4. GET CATEGORIES
+    ===================================== */
+
     async getCategories(type) {
 
         const data = await this.request(
@@ -57,202 +77,398 @@ window.PetParadiseCatalog = {
         );
 
         return data.categories;
-    }
-};
-/* ==========================================
-   DYNAMIC CATALOG RENDERING
-========================================== */
+    },
 
-window.PetParadiseCatalog.render = async function () {
 
-    const page = document.body.dataset.page;
+    /* =====================================
+       5. CATALOG INITIALIZATION
+    ===================================== */
 
-    if (page !== "pets" && page !== "shop") return;
+    renderPromise: null,
 
-    const isPets = page === "pets";
+    render() {
 
-    const grid = document.getElementById(
-        isPets ? "petgrid" : "productgrid"
-    );
+        if (!this.renderPromise) {
 
-    if (!grid) return;
-
-    const template = grid.querySelector(
-        isPets ? ".pet-card" : ".product-card"
-    )?.cloneNode(true);
-
-    if (!template) return;
-
-    // Preserve existing favorites and cart IDs
-
-    const oldIds = new Map();
-
-    grid.querySelectorAll("article").forEach(card => {
-
-        const name = card.querySelector("h3")
-            ?.textContent.trim();
-
-        if (name) {
-            oldIds.set(name, card.dataset.id);
+            this.renderPromise = this.renderCatalog();
         }
 
-    });
+        return this.renderPromise;
+    },
 
-    function setText(card, selector, value) {
+
+    /* =====================================
+       6. UPDATE ELEMENT TEXT
+    ===================================== */
+
+    setText(card, selector, value) {
 
         const element = card.querySelector(selector);
 
         if (element) {
+
             element.textContent = value ?? "";
         }
+    },
 
-    }
 
-    try {
+    /* =====================================
+       7. PREPARE FAVORITE BUTTON
+    ===================================== */
 
-        const items = isPets
-            ? await this.getPets()
-            : await this.getProducts();
+    prepareFavorite(card, selector, name) {
 
-        const fragment = document.createDocumentFragment();
+        const favorite = card.querySelector(selector);
 
-        items.forEach(item => {
+        if (!favorite) return;
 
-            const card = template.cloneNode(true);
+        favorite.textContent = "♡";
 
-            card.dataset.id =
-                oldIds.get(item.name) ||
-                `${isPets ? "pet" : "product"}-${item.id}`;
+        favorite.classList.remove("active", "saved");
 
-            card.dataset.dbId = item.id;
-
-            card.dataset.category =
-                item.category.toLowerCase();
-
-            const image = card.querySelector("img");
-
-            if (image) {
-
-                image.src = item.image;
-                image.alt = item.name;
-
-            }
-
-            setText(card, "h3", item.name);
-
-            if (isPets) {
-
-                setText(card, ".pet-tag", item.category);
-                setText(card, ".pet-breed", item.breed);
-                setText(card, ".pet-age", item.age);
-
-                setText(
-                    card,
-                    ".pet-description",
-                    item.description
-                );
-
-                const favorite = card.querySelector(
-                    ".favorite-btn"
-                );
-
-                if (favorite) {
-
-                    favorite.textContent = "♡";
-
-                    favorite.setAttribute(
-                        "aria-label",
-                        "Save " + item.name
-                    );
-
-                }
-
-            } else {
-
-                card.dataset.price = item.price;
-                card.dataset.rating = item.rating;
-                card.dataset.stock = item.stock;
-
-                setText(
-                    card,
-                    ".product-info small",
-                    item.category.toUpperCase()
-                );
-
-                setText(
-                    card,
-                    ".product-info p",
-                    item.description
-                );
-
-                setText(
-                    card,
-                    ".product-rating",
-                    "★ " + Number(item.rating).toFixed(1)
-                );
-
-                setText(
-                    card,
-                    ".product-price",
-                    "$" + Number(item.price).toFixed(2)
-                );
-
-                card.querySelector(".product-badge")?.remove();
-
-                const favorite = card.querySelector(
-                    ".product-favorite"
-                );
-
-                if (favorite) {
-
-                    favorite.textContent = "♡";
-
-                    favorite.setAttribute(
-                        "aria-label",
-                        "Save " + item.name
-                    );
-
-                }
-
-                const cartButton = card.querySelector(
-                    ".add-cart"
-                );
-
-                if (cartButton) {
-
-                    cartButton.disabled =
-                        Number(item.stock) <= 0;
-
-                    cartButton.textContent =
-                        Number(item.stock) > 0
-                            ? "Add to Cart"
-                            : "Out of Stock";
-
-                }
-
-            }
-
-            fragment.appendChild(card);
-
-        });
-
-        grid.replaceChildren(fragment);
-
-        console.log(
-            `${items.length} ${page} loaded from MySQL`
+        favorite.setAttribute(
+            "aria-label",
+            "Save " + name
         );
 
-    } catch (error) {
+        favorite.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+    },
 
-        console.error("Catalog error:", error);
 
-        const message = document.createElement("p");
+    /* =====================================
+       8. PREPARE PET CARD
+    ===================================== */
 
-        message.textContent =
-            "Unable to load the catalog. Please try again.";
+    preparePet(card, item) {
 
-        grid.replaceChildren(message);
+        this.setText(
+            card,
+            ".pet-tag",
+            item.category
+        );
 
+        this.setText(
+            card,
+            ".pet-breed",
+            item.breed
+        );
+
+        this.setText(
+            card,
+            ".pet-age",
+            item.age
+        );
+
+        this.setText(
+            card,
+            ".pet-description",
+            item.description
+        );
+
+        this.prepareFavorite(
+            card,
+            ".favorite-btn",
+            item.name
+        );
+    },
+
+
+    /* =====================================
+       9. PREPARE PRODUCT CARD
+    ===================================== */
+
+    prepareProduct(card, item) {
+
+        const price = Number(item.price);
+        const rating = Number(item.rating);
+        const stock = Number(item.stock);
+
+        card.dataset.price = String(price);
+        card.dataset.rating = String(rating);
+        card.dataset.stock = String(stock);
+
+        this.setText(
+            card,
+            ".product-info small",
+            String(item.category ?? "").toUpperCase()
+        );
+
+        this.setText(
+            card,
+            ".product-info p",
+            item.description
+        );
+
+        this.setText(
+            card,
+            ".product-rating",
+            "★ " + rating.toFixed(1)
+        );
+
+        this.setText(
+            card,
+            ".product-price",
+            "$" + price.toFixed(2)
+        );
+
+        card.querySelector(".product-badge")?.remove();
+
+        this.prepareFavorite(
+            card,
+            ".product-favorite",
+            item.name
+        );
+
+        const cartButton = card.querySelector(
+            ".add-cart"
+        );
+
+        if (cartButton) {
+
+            const available = stock > 0;
+
+            cartButton.disabled = !available;
+
+            cartButton.textContent = available
+                ? "Add to Cart"
+                : "Out of Stock";
+        }
+    },
+
+
+    /* =====================================
+       10. CREATE CATALOG CARD
+    ===================================== */
+
+    createCard(template, item, isPets, oldIds) {
+
+        const card = template.cloneNode(true);
+
+        // Reset inherited visibility
+
+        card.hidden = false;
+
+        card.style.removeProperty("display");
+
+        // Preserve existing IDs
+
+        card.dataset.id =
+            oldIds.get(item.name) ||
+            `${isPets ? "pet" : "product"}-${item.id}`;
+
+        // Database ID
+
+        card.dataset.dbId = String(item.id);
+
+        // Normalize category for filtering
+
+        card.dataset.category =
+            String(item.category ?? "")
+                .trim()
+                .toLowerCase();
+
+        // Update image
+
+        const image = card.querySelector("img");
+
+        if (image) {
+
+            image.src = item.image;
+            image.alt = item.name;
+        }
+
+        // Update item name
+
+        this.setText(
+            card,
+            "h3",
+            item.name
+        );
+
+        // Update card details
+
+        if (isPets) {
+
+            this.preparePet(card, item);
+
+        } else {
+
+            this.prepareProduct(card, item);
+        }
+
+        return card;
+    },
+
+
+    /* =====================================
+       11. DYNAMIC CATALOG RENDERING
+    ===================================== */
+
+    async renderCatalog() {
+
+        const page = document.body.dataset.page;
+
+        if (page !== "pets" && page !== "shop") {
+
+            return;
+        }
+
+        const isPets = page === "pets";
+
+        const grid = document.getElementById(
+            isPets ? "petgrid" : "productgrid"
+        );
+
+        if (!grid) return;
+
+        const cardSelector = isPets
+            ? ".pet-card"
+            : ".product-card";
+
+        const originalCard =
+            grid.querySelector(cardSelector);
+
+        if (!originalCard) {
+
+            console.error(
+                "Catalog card template not found."
+            );
+
+            return;
+        }
+
+        const template = originalCard.cloneNode(true);
+
+
+        /* Preserve existing item IDs */
+
+        const oldIds = new Map();
+
+        grid.querySelectorAll(cardSelector)
+            .forEach(card => {
+
+                const name = card.querySelector("h3")
+                    ?.textContent.trim();
+
+                if (name && card.dataset.id) {
+
+                    oldIds.set(
+                        name,
+                        card.dataset.id
+                    );
+                }
+            });
+
+
+        /* Load database items */
+
+        try {
+
+            const items = isPets
+                ? await this.getPets()
+                : await this.getProducts();
+
+            if (!Array.isArray(items)) {
+
+                throw new Error(
+                    "Invalid catalog response."
+                );
+            }
+
+            const fragment =
+                document.createDocumentFragment();
+
+
+            /* Create catalog cards */
+
+            items.forEach(item => {
+
+                const card = this.createCard(
+                    template,
+                    item,
+                    isPets,
+                    oldIds
+                );
+
+                fragment.appendChild(card);
+            });
+
+
+            /* Replace old cards */
+
+            grid.replaceChildren(fragment);
+
+
+            /* Update item count */
+
+            const count = document.getElementById(
+                isPets ? "pet-count" : "product-count"
+            );
+
+            if (count) {
+
+                const label = isPets
+                    ? "pet"
+                    : "product";
+
+                count.textContent =
+                    items.length + " " + label +
+                    (items.length === 1 ? "" : "s");
+            }
+
+
+            /* Update empty state */
+
+            const noResults =
+                document.getElementById("no-results");
+
+            if (noResults) {
+
+                noResults.hidden = items.length !== 0;
+            }
+
+
+            /* Catalog ready */
+
+            console.log(
+                `${items.length} ${page} loaded from MySQL`
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Catalog error:",
+                error
+            );
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                "Unable to load the catalog. Please try again.";
+
+            grid.replaceChildren(message);
+
+            const count = document.getElementById(
+                isPets ? "pet-count" : "product-count"
+            );
+
+            if (count) {
+
+                count.textContent = isPets
+                    ? "0 pets"
+                    : "0 products";
+            }
+
+            const noResults =
+                document.getElementById("no-results");
+
+            if (noResults) {
+
+                noResults.hidden = true;
+            }
+        }
     }
-
 };

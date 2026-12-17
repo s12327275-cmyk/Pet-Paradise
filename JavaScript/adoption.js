@@ -101,6 +101,10 @@ document.addEventListener("DOMContentLoaded", async function () {
         });
 
         renderPets();
+        filterAdoptionPets(
+    document.querySelector(".adopt-filter.active")
+        ?.dataset.filter || "all"
+);
 
         submit.disabled = pets.length === 0;
     }
@@ -134,7 +138,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const card = document.createElement("article");
             card.className = "database-adopt-card";
-
+card.dataset.category =
+    pet.category.trim().toLowerCase();
             const image = document.createElement("img");
 
             image.src = pet.image;
@@ -191,7 +196,51 @@ document.addEventListener("DOMContentLoaded", async function () {
             grid.appendChild(card);
         });
     }
+/* =====================================
+   ADOPTION CATEGORY FILTER
+===================================== */
 
+const filterButtons =
+    document.querySelectorAll(".adopt-filter");
+
+function filterAdoptionPets(category) {
+
+    const cards = document.querySelectorAll(
+        "#adoptionPets .database-adopt-card"
+    );
+
+    cards.forEach(card => {
+
+        card.hidden =
+            category !== "all" &&
+            card.dataset.category !== category;
+
+    });
+
+    filterButtons.forEach(button => {
+
+        const active =
+            button.dataset.filter === category;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute("aria-pressed", String(active));
+
+    });
+}
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        filterAdoptionPets(button.dataset.filter);
+
+    }, true);
+
+});
 
     /* =====================================
        PREFILL CUSTOMER INFORMATION

@@ -903,8 +903,8 @@ openModal(popup);
    SHOP FUNCTIONS
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
-
+document.addEventListener("DOMContentLoaded", async function () {
+    await prepareCatalog();
     const grid = document.getElementById("productgrid");
 
     const cards = grid
@@ -1767,12 +1767,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateActiveCategory();
 
 });
-
-/* =====================================
-   PETS PAGE FUNCTIONS
-===================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     // Run only on Pets page
 
@@ -1781,7 +1776,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* Get HTML Elements */
+    /* =====================================
+       LOAD CATALOG FROM DATABASE
+    ===================================== */
+
+    if (window.PetParadiseCatalog) {
+
+        await window.PetParadiseCatalog.render();
+
+    }
+
+
+    /* =====================================
+       GET HTML ELEMENTS
+    ===================================== */
 
     const grid = document.getElementById("petgrid");
 
@@ -1801,13 +1809,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const toast = document.getElementById("toast");
 
+
+    /* Validate Required Elements */
+
     if (!grid || !search || !category) {
         return;
     }
 
+
+    /* Get Loaded Pet Cards */
+
     const cards = Array.from(
         grid.querySelectorAll(".pet-card")
     );
+
+
+    /* Get Category Buttons */
 
     const categoryButtons = document.querySelectorAll(
         ".pet-type"
@@ -1821,33 +1838,58 @@ document.addEventListener("DOMContentLoaded", function () {
     function filterPets() {
 
         const searchValue = search.value
-            .toLowerCase()
-            .trim();
+            .trim()
+            .toLowerCase();
 
-        const selectedCategory = category.value;
+        const selectedCategory = category.value
+            .trim()
+            .toLowerCase();
+
+
+        /* Get Current Database Cards */
+
+        const currentCards = grid.querySelectorAll(
+            ".pet-card"
+        );
 
         let visiblePets = 0;
 
 
-        cards.forEach(function (card) {
+        currentCards.forEach(function (card) {
 
-            const name = card.querySelector("h3")
-                .textContent.toLowerCase();
+            const name = (
+                card.querySelector("h3")?.textContent || ""
+            ).trim().toLowerCase();
 
-            const breed = card.querySelector(".pet-breed")
-                .textContent.toLowerCase();
+            const breed = (
+                card.querySelector(".pet-breed")?.textContent || ""
+            ).trim().toLowerCase();
 
-            const type = card.dataset.category.toLowerCase();
+            const type = (
+                card.dataset.category || ""
+            ).trim().toLowerCase();
+
+
+            /* Searchable Information */
 
             const searchableText =
                 name + " " + breed + " " + type;
 
+
+            /* Check Search */
+
             const matchesSearch =
                 searchableText.includes(searchValue);
+
+
+            /* Check Category */
 
             const matchesCategory =
                 selectedCategory === "all" ||
                 selectedCategory === type;
+
+
+            /* Determine Card Visibility */
 
             const shouldShow =
                 matchesSearch && matchesCategory;
@@ -1857,7 +1899,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
             if (shouldShow) {
+
+                card.style.removeProperty("display");
+
                 visiblePets++;
+
+            } else {
+
+                card.style.setProperty(
+                    "display",
+                    "none",
+                    "important"
+                );
+
             }
 
         });
@@ -1883,6 +1937,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+        /* Update Active Category Buttons */
+
         updateCategoryButtons();
 
     }
@@ -1896,8 +1952,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* Dropdown Filter */
 
     category.addEventListener("change", filterPets);
-
-
+    
     /* =====================================
        2. CATEGORY BUTTONS
     ===================================== */
